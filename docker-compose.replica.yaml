@@ -1,0 +1,44 @@
+services:
+  postgres:
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=10
+      - -c
+      - wal_keep_size=256MB
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+    volumes:
+      - ./docker/replication/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+
+  postgres-replica:
+    image: postgres:17
+    entrypoint: ["bash", "/replication/start-replica.sh"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      PGPASSWORD: replica_local_password
+    volumes:
+      - postgres_replica_data:/var/lib/postgresql/data
+      - ./docker/replication/start-replica.sh:/replication/start-replica.sh:ro
+    ports:
+      - "127.0.0.1:5433:5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U pastebin -d pastebin" ]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  app:
+    environment:
+      READ_DATABASE_URL: postgres://pastebin:pastebin_local@postgres-replica:5432/pastebin?sslmode=disable
+    depends_on:
+      postgres-replica:
+        condition: service_healthy
+
+volumes:
+  postgres_replica_data:

@@ -1,0 +1,36 @@
+[
+  {
+    "operation": "get",
+    "mode": "baseline",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s",
+    "latency_ms": {
+      "max": 163.014612,
+      "avg": 5.67872556236667,
+      "med": 2.0027995,
+      "p(95)": 23.210813349999984,
+      "p(99)": 93.3216696199998
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 30000
+    },
+    "successful": {
+      "rate": 999.0396947060225,
+      "count": 30000
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  {
+    "operation": "create",
+    "mode": "baseline",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s"
+  }
+]

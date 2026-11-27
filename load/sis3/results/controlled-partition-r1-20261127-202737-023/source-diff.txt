@@ -1,0 +1,199 @@
+diff --git a/internal/app/app.go b/internal/app/app.go
+index 9bdbb08..c990d45 100644
+--- a/internal/app/app.go
++++ b/internal/app/app.go
+@@ -54,7 +54,12 @@ func Run() {
+ 		return
+ 	}
+ 
+-	config.MaxConns = 10
++	if os.Getenv("DB_POOL_SIZE") == "10" {
++		config.MaxConns = 10
++	} else {
++		config.MaxConns = 50
++	}
++	log.Printf("Primary pool MaxConns=%d", config.MaxConns)
+ 
+ 	connectCtx, cancelConnect := context.WithTimeout(context.Background(), 5*time.Second)
+ 
+@@ -76,20 +81,56 @@ func Run() {
+ 
+ 	log.Println("Connected to PostgreSQL")
+ 
+-	// Redis, ¶¶T¡¶¨¶¨ ¶-¶¶¶+¶-T¡T¬T√¶¨¶¶¶- ¶¨T¿¶¨ ¶¨¶-¶¨T√T¡¶¶¶¶ Ú¿‘ T¿¶-¶-¶-T¬¶-¶¶¶- ¶-¶¶¶¨ ¶¶TÕT»¶-.
++	readPool := pool
++
++	if readURL := os.Getenv("READ_DATABASE_URL"); readURL != "" {
++		readConfig, err := pgxpool.ParseConfig(readURL)
++		if err != nil {
++			log.Printf("Invalid replica configuration: %v", err)
++			return
++		}
++
++		readConfig.MaxConns = 20
++		readConfig.ConnConfig.RuntimeParams["default_transaction_read_only"] = "on"
++
++		readCtx, cancelRead := context.WithTimeout(context.Background(), 5*time.Second)
++		replicaPool, err := pgxpool.NewWithConfig(readCtx, readConfig)
++		if err != nil {
++			cancelRead()
++			log.Printf("Cannot create replica pool: %v", err)
++			return
++		}
++		defer replicaPool.Close()
++
++		err = replicaPool.Ping(readCtx)
++		cancelRead()
++		if err != nil {
++			log.Printf("Cannot connect to replica: %v", err)
++			return
++		}
++
++		readPool = replicaPool
++		log.Println("Connected to PostgreSQL read replica")
++	}
++
++	// Redis, ¶‡T¶¶·¶√¶‡T¨¶‡T— ¶‡¶≈¶‡T¶¶‡T—¶‡T’¶·¶√¶·Ú¿⁄¶·T”¶‡T◊¶‡T¶¶‡¶≈ ¶‡T◊¶·¶¬¶‡T— ¶‡T¨¶‡T-¶‡T◊¶·T”¶·¶√¶‡T‘¶‡T¶ ¶-¶¬Ú¿› ¶·¶¬¶‡T-¶‡T-¶‡T’¶·Ú¿⁄¶‡T-¶‡T¶¶‡Tÿ ¶‡T-¶‡T¶¶‡T¨ ¶‡T‘¶·¶Ã¶·Ú¬Ï¶‡T-.
+ 	var cache service.Cache
+ 
+-	redisClient, err := rediscache.NewRedisClient(redisHost, redisPort)
+-	if err != nil {
+-		log.Printf("Redis unavailable, using PostgreSQL: %v", err)
++	if os.Getenv("CACHE_ENABLED") != "false" {
++		redisClient, err := rediscache.NewRedisClient(redisHost, redisPort)
++		if err != nil {
++			log.Printf("Redis unavailable, using PostgreSQL: %v", err)
++		} else {
++			defer redisClient.Close()
++			cache = rediscache.NewRedisCache(redisClient)
++			log.Println("Connected to Redis")
++		}
+ 	} else {
+-		defer redisClient.Close()
+-		cache = rediscache.NewRedisCache(redisClient)
+-		log.Println("Connected to Redis")
++		log.Println("Cache disabled: reading directly from PostgreSQL")
+ 	}
+ 
+-	// ¶ﬁ¶-T…¶¨¶¶ repository ¶¨ service
+-	repo := repository.NewRepository(pool)
++	// ¶‡T€¶‡T-¶·Ú¿-¶‡T—¶‡T¶ repository ¶‡T— service
++	repo := repository.NewRepository(pool, readPool)
+ 	svc := service.NewService(repo, cache)
+ 
+ 	// REST
+@@ -147,7 +188,7 @@ func Run() {
+ 		}
+ 	}
+ 
+-	// ¶‘¶-T—¶- T¬¶¶¶¶T√T…¶¨¶- ¶¨¶-¶¨T¿¶-T¡¶-¶- ¶+¶- 5 T¡¶¶¶¶T√¶-¶+ ¶-¶- ¶¨¶-¶-¶¶T¿T»¶¶¶-¶¨¶¶.
++	// ¶‡Ú¿›¶‡T-¶·Ú¿ÿ¶‡Tÿ ¶·Ú¿⁄¶‡T¶¶‡T‘¶·T”¶·Ú¿-¶‡T—¶‡Tÿ ¶‡T¨¶‡T-¶‡T◊¶·¶¬¶‡T’¶·¶√¶‡T-¶‡Tÿ ¶‡T—¶‡T’ 5 ¶·¶√¶‡T¶¶‡T‘¶·T”¶‡¶≈¶‡T— ¶‡¶≈¶‡T- ¶‡T¨¶‡T-¶‡¶∆¶‡T¶¶·¶¬¶·Ú¬Ï¶‡T¶¶‡¶≈¶‡T—¶‡T¶.
+ 	shutdownCtx, cancelShutdown := context.WithTimeout(context.Background(), 5*time.Second)
+ 	defer cancelShutdown()
+ 
+diff --git a/internal/repository/repository.go b/internal/repository/repository.go
+index 5201625..9ad9fc7 100644
+--- a/internal/repository/repository.go
++++ b/internal/repository/repository.go
+@@ -19,17 +19,30 @@ type Repository interface {
+ }
+ 
+ type repository struct {
+-	db *pgxpool.Pool
++	db     *pgxpool.Pool
++	readDB *pgxpool.Pool
+ }
+ 
+-func NewRepository(db *pgxpool.Pool) Repository {
+-	return &repository{
+-		db: db,
++func NewRepository(db, readDB *pgxpool.Pool) Repository {
++	if readDB == nil {
++		readDB = db
+ 	}
++
++	return &repository{db: db, readDB: readDB}
+ }
+ 
+ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string, requestHash string) (*m.Paste, error) {
+-	tx, err := r.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
++	acquireStarted := time.Now()
++	conn, err := r.db.Acquire(ctx)
++	observeCreateStage("acquire", acquireStarted)
++	if err != nil {
++		return nil, fmt.Errorf("acquire connection: %w", err)
++	}
++	defer conn.Release()
++	transactionStarted := time.Now()
++	defer func() { observeCreateStage("transaction", transactionStarted) }()
++
++	tx, err := conn.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("begin transaction: %w", err)
+ 	}
+@@ -74,7 +87,6 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
+ 		}
+ 
+ 		var savedPaste m.Paste
+-
+ 		if err := json.Unmarshal(storedResult, &savedPaste); err != nil {
+ 			return nil, fmt.Errorf("decode idempotency result: %w", err)
+ 		}
+@@ -115,7 +127,10 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
+ 		return nil, fmt.Errorf("save idempotency result: %w", err)
+ 	}
+ 
+-	if err := tx.Commit(ctx); err != nil {
++	commitStarted := time.Now()
++	commitErr := tx.Commit(ctx)
++	observeCreateStage("commit", commitStarted)
++	if err := commitErr; err != nil {
+ 		return nil, fmt.Errorf("commit create paste: %w", err)
+ 	}
+ 
+@@ -123,14 +138,33 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
+ }
+ 
+ func (r *repository) GetPasteByCode(ctx context.Context, code string) (*m.Paste, error) {
+-	query := `SELECT id, short_code, user_id, content, visibility, created_at, expires_at 
+-			  FROM pastes 
+-			  WHERE short_code = $1
++	paste, err := getPasteByCode(ctx, r.readDB, code, "read_pool")
++	if errors.Is(err, e.ErrPasteNotFound) && r.readDB != r.db {
++		readFallbacks.Inc()
++		return getPasteByCode(ctx, r.db, code, "primary_fallback")
++	}
++
++	return paste, err
++}
++
++func getPasteByCode(ctx context.Context, db *pgxpool.Pool, code, source string) (*m.Paste, error) {
++	query := `
++		SELECT id, short_code, user_id, content, visibility, created_at, expires_at
++		FROM pastes
++		WHERE short_code = $1
+ 	`
+ 
+ 	var paste m.Paste
+ 
+-	err := r.db.QueryRow(ctx, query, code).Scan(
++	acquireStarted := time.Now()
++	conn, err := db.Acquire(ctx)
++	observeReadStage(source, "acquire", acquireStarted)
++	if err != nil {
++		return nil, fmt.Errorf("acquire read connection: %w", err)
++	}
++	defer conn.Release()
++	queryStarted := time.Now()
++	err = conn.QueryRow(ctx, query, code).Scan(
+ 		&paste.ID,
+ 		&paste.ShortCode,
+ 		&paste.UserID,
+@@ -139,6 +173,7 @@ func (r *repository) GetPasteByCode(ctx context.Context, code string) (*m.Paste,
+ 		&paste.CreatedAt,
+ 		&paste.ExpiresAt,
+ 	)
++	observeReadStage(source, "query", queryStarted)
+ 	if errors.Is(err, pgx.ErrNoRows) {
+ 		return nil, e.ErrPasteNotFound
+ 	}

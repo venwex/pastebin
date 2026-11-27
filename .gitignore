@@ -1,2 +1,6 @@
 .idea
 .env
+
+# Local database dumps and temporary source backups
+*.dump
+*.go.before-*

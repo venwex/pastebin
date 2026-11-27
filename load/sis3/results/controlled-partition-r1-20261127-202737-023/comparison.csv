@@ -1,0 +1,3 @@
+﻿"Variant","Repeat","Operation","Pool","TargetRPS","p50_ms","p95_ms","p99_ms","ErrorRate","SuccessRPS","Dropped","WarmupExit","MeasurementExit","ReplicationStateValid","Results"
+"partition","1","get","50","1000","14.226725","111.6946332","218.29007945999922","0","991.048613219336","526","0","99","True","C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis3-step2\results\controlled-partition-r1-20261127-202737-023"
+"partition","1","create","50","1000","35.778766","206.0638016999997","320.52351574000016","0","961.7374098253687","2286","0","99","True","C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis3-step2\results\controlled-partition-r1-20261127-202737-023"

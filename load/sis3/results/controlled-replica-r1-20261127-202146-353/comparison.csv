@@ -1,0 +1,3 @@
+﻿"Variant","Repeat","Operation","Pool","TargetRPS","p50_ms","p95_ms","p99_ms","ErrorRate","SuccessRPS","Dropped","WarmupExit","MeasurementExit","ReplicationStateValid","Results"
+"replica","1","get","50","1000","3.147317","28.970095","134.082916","0","992.5194620315635","450","0","99","True","C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis3-step2\results\controlled-replica-r1-20261127-202146-353"
+"replica","1","create","50","1000","13.5306055","82.22620975","301.7200441000002","0","976.4360834004665","1415","0","99","True","C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis3-step2\results\controlled-replica-r1-20261127-202146-353"

@@ -1,0 +1,6 @@
+app-1  | 2026/11/27 15:15:31 Primary pool MaxConns=50
+app-1  | 2026/11/27 15:15:31 Connected to PostgreSQL
+app-1  | 2026/11/27 15:15:31 Connected to PostgreSQL read replica
+app-1  | 2026/11/27 15:15:31 Cache disabled: reading directly from PostgreSQL
+app-1  | 2026/11/27 15:15:31 Starting gRPC server on :9090
+app-1  | 2026/11/27 15:15:31 Starting HTTP server on :8080

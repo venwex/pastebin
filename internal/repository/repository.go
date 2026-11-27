@@ -19,17 +19,30 @@ type Repository interface {
 }
 
 type repository struct {
-	db *pgxpool.Pool
+	db     *pgxpool.Pool
+	readDB *pgxpool.Pool
 }
 
-func NewRepository(db *pgxpool.Pool) Repository {
-	return &repository{
-		db: db,
+func NewRepository(db, readDB *pgxpool.Pool) Repository {
+	if readDB == nil {
+		readDB = db
 	}
+
+	return &repository{db: db, readDB: readDB}
 }
 
 func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string, requestHash string) (*m.Paste, error) {
-	tx, err := r.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
+	acquireStarted := time.Now()
+	conn, err := r.db.Acquire(ctx)
+	observeCreateStage("acquire", acquireStarted)
+	if err != nil {
+		return nil, fmt.Errorf("acquire connection: %w", err)
+	}
+	defer conn.Release()
+	transactionStarted := time.Now()
+	defer func() { observeCreateStage("transaction", transactionStarted) }()
+
+	tx, err := conn.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
 	if err != nil {
 		return nil, fmt.Errorf("begin transaction: %w", err)
 	}
@@ -74,7 +87,6 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
 		}
 
 		var savedPaste m.Paste
-
 		if err := json.Unmarshal(storedResult, &savedPaste); err != nil {
 			return nil, fmt.Errorf("decode idempotency result: %w", err)
 		}
@@ -115,7 +127,10 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
 		return nil, fmt.Errorf("save idempotency result: %w", err)
 	}
 
-	if err := tx.Commit(ctx); err != nil {
+	commitStarted := time.Now()
+	commitErr := tx.Commit(ctx)
+	observeCreateStage("commit", commitStarted)
+	if err := commitErr; err != nil {
 		return nil, fmt.Errorf("commit create paste: %w", err)
 	}
 
@@ -123,14 +138,33 @@ func (r *repository) CreatePaste(ctx context.Context, paste *m.Paste, key string
 }
 
 func (r *repository) GetPasteByCode(ctx context.Context, code string) (*m.Paste, error) {
-	query := `SELECT id, short_code, user_id, content, visibility, created_at, expires_at 
-			  FROM pastes 
-			  WHERE short_code = $1
+	paste, err := getPasteByCode(ctx, r.readDB, code, "read_pool")
+	if errors.Is(err, e.ErrPasteNotFound) && r.readDB != r.db {
+		readFallbacks.Inc()
+		return getPasteByCode(ctx, r.db, code, "primary_fallback")
+	}
+
+	return paste, err
+}
+
+func getPasteByCode(ctx context.Context, db *pgxpool.Pool, code, source string) (*m.Paste, error) {
+	query := `
+		SELECT id, short_code, user_id, content, visibility, created_at, expires_at
+		FROM pastes
+		WHERE short_code = $1
 	`
 
 	var paste m.Paste
 
-	err := r.db.QueryRow(ctx, query, code).Scan(
+	acquireStarted := time.Now()
+	conn, err := db.Acquire(ctx)
+	observeReadStage(source, "acquire", acquireStarted)
+	if err != nil {
+		return nil, fmt.Errorf("acquire read connection: %w", err)
+	}
+	defer conn.Release()
+	queryStarted := time.Now()
+	err = conn.QueryRow(ctx, query, code).Scan(
 		&paste.ID,
 		&paste.ShortCode,
 		&paste.UserID,
@@ -139,6 +173,7 @@ func (r *repository) GetPasteByCode(ctx context.Context, code string) (*m.Paste,
 		&paste.CreatedAt,
 		&paste.ExpiresAt,
 	)
+	observeReadStage(source, "query", queryStarted)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, e.ErrPasteNotFound
 	}

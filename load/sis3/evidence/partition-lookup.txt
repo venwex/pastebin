@@ -1,0 +1,17 @@
+Источник: вывод psql, предоставленный пользователем в чате 27.11.2026.
+Это сохранённая транскрипция, не повторный замер. Ключ и состояние кеша отличаются от baseline-plans.txt.
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT request_hash, result FROM paste_creation_keys
+WHERE idempotency_key = '64405a35-90d2-38f6-f79e-5aea0697fdcb'::uuid;
+
+Index Scan using paste_creation_keys_p0_pkey on paste_creation_keys_p0 paste_creation_keys
+  (cost=0.42..8.44 rows=1 width=1304) (actual time=0.075..0.075 rows=1 loops=1)
+  Index Cond: (idempotency_key = '64405a35-90d2-38f6-f79e-5aea0697fdcb'::uuid)
+  Buffers: shared hit=3 read=1
+Planning:
+  Buffers: shared hit=161
+Planning Time: 1.757 ms
+Execution Time: 0.115 ms
+
+Подтверждено обращение к одной партиции. Ускорение относительно старого плана этим выводом не доказано.

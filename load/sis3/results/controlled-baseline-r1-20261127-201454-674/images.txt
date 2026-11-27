@@ -1,0 +1,7 @@
+CONTAINER                     REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+pastebin-app-1                pastebin-app        latest              linux/amd64         e4edd31853d2        20.5MB              10 minutes ago
+pastebin-grafana-1            grafana/grafana     latest              linux/amd64         488984b716c0        503MB               4 weeks ago
+pastebin-postgres-1           postgres            17                  linux/amd64         31ba9c94a03a        161MB               4 weeks ago
+pastebin-postgres-replica-1   postgres            17                  linux/amd64         31ba9c94a03a        161MB               4 weeks ago
+pastebin-prometheus-1         prom/prometheus     latest              linux/amd64         fa3302279710        114MB               5 weeks ago
+pastebin-redis-1              redis               7-alpine            linux/amd64         8da19c7399dc        16.3MB              4 weeks ago

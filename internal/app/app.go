@@ -54,7 +54,12 @@ func Run() {
 		return
 	}
 
-	config.MaxConns = 10
+	if os.Getenv("DB_POOL_SIZE") == "10" {
+		config.MaxConns = 10
+	} else {
+		config.MaxConns = 50
+	}
+	log.Printf("Primary pool MaxConns=%d", config.MaxConns)
 
 	connectCtx, cancelConnect := context.WithTimeout(context.Background(), 5*time.Second)
 
@@ -76,20 +81,56 @@ func Run() {
 
 	log.Println("Connected to PostgreSQL")
 
-	// Redis, если недоступен при запуске — работаем без кэша.
-	var cache service.Cache
+	readPool := pool
 
-	redisClient, err := rediscache.NewRedisClient(redisHost, redisPort)
-	if err != nil {
-		log.Printf("Redis unavailable, using PostgreSQL: %v", err)
-	} else {
-		defer redisClient.Close()
-		cache = rediscache.NewRedisCache(redisClient)
-		log.Println("Connected to Redis")
+	if readURL := os.Getenv("READ_DATABASE_URL"); readURL != "" {
+		readConfig, err := pgxpool.ParseConfig(readURL)
+		if err != nil {
+			log.Printf("Invalid replica configuration: %v", err)
+			return
+		}
+
+		readConfig.MaxConns = 20
+		readConfig.ConnConfig.RuntimeParams["default_transaction_read_only"] = "on"
+
+		readCtx, cancelRead := context.WithTimeout(context.Background(), 5*time.Second)
+		replicaPool, err := pgxpool.NewWithConfig(readCtx, readConfig)
+		if err != nil {
+			cancelRead()
+			log.Printf("Cannot create replica pool: %v", err)
+			return
+		}
+		defer replicaPool.Close()
+
+		err = replicaPool.Ping(readCtx)
+		cancelRead()
+		if err != nil {
+			log.Printf("Cannot connect to replica: %v", err)
+			return
+		}
+
+		readPool = replicaPool
+		log.Println("Connected to PostgreSQL read replica")
 	}
 
-	// Общие repository и service
-	repo := repository.NewRepository(pool)
+	// Redis, РµСЃР»Рё РЅРµРґРѕСЃС‚СѓРїРµРЅ РїСЂРё Р·Р°РїСѓСЃРєРµ вЂ” СЂР°Р±РѕС‚Р°РµРј Р±РµР· РєСЌС€Р°.
+	var cache service.Cache
+
+	if os.Getenv("CACHE_ENABLED") != "false" {
+		redisClient, err := rediscache.NewRedisClient(redisHost, redisPort)
+		if err != nil {
+			log.Printf("Redis unavailable, using PostgreSQL: %v", err)
+		} else {
+			defer redisClient.Close()
+			cache = rediscache.NewRedisCache(redisClient)
+			log.Println("Connected to Redis")
+		}
+	} else {
+		log.Println("Cache disabled: reading directly from PostgreSQL")
+	}
+
+	// РћР±С‰РёРµ repository Рё service
+	repo := repository.NewRepository(pool, readPool)
 	svc := service.NewService(repo, cache)
 
 	// REST
@@ -147,7 +188,7 @@ func Run() {
 		}
 	}
 
-	// Даём текущим запросам до 5 секунд на завершение.
+	// Р”Р°С‘Рј С‚РµРєСѓС‰РёРј Р·Р°РїСЂРѕСЃР°Рј РґРѕ 5 СЃРµРєСѓРЅРґ РЅР° Р·Р°РІРµСЂС€РµРЅРёРµ.
 	shutdownCtx, cancelShutdown := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancelShutdown()
 

@@ -2,3 +2,9 @@
 .idea
 .env
 *.exe
+
+# Local database dumps and temporary source backups
+*.dump
+*.go.before-*
+load/sis3/results
+load/sis3/evidence

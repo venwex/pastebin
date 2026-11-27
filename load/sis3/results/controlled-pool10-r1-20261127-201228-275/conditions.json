@@ -1,0 +1,16 @@
+{
+    "create_rps":  1000,
+    "started_utc":  "2026-11-27T15:13:04.0140782Z",
+    "repeat":  1,
+    "variant":  "pool10",
+    "replica":  false,
+    "get_rps":  1000,
+    "k6_image":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+    "read_pool":  20,
+    "seed_rows_each":  100000,
+    "read_host":  "postgres",
+    "duration":  "60s",
+    "partitioned":  false,
+    "primary_pool":  10,
+    "warmup":  "30s GET only"
+}

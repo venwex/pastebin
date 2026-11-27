@@ -1,0 +1,15 @@
+PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+128MB
+100
+on
+pastes|124567552
+paste_creation_keys_p3_pkey|1105920
+paste_creation_keys_p0|42319872
+paste_creation_keys|0
+paste_creation_keys_partitioned_pkey|0
+paste_creation_keys_p0_pkey|1171456
+paste_creation_keys_p1|42049536
+paste_creation_keys_p1_pkey|1097728
+paste_creation_keys_p2|42311680
+paste_creation_keys_p2_pkey|1122304
+paste_creation_keys_p3|41861120
