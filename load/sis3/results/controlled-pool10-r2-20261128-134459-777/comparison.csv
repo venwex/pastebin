@@ -1,0 +1,3 @@
+﻿"Variant","Repeat","Operation","Pool","TargetRPS","p50_ms","p95_ms","p99_ms","ErrorRate","SuccessRPS","Dropped","WarmupExit","MeasurementExit","ReplicationStateValid","Results"
+"pool10","2","get","10","1000","5.421681","45.155858799999834","118.93162213999997","0","995.8622892413812","30","0","99","True","C:\Users\HUAWEI\Desktop\coding\pastebin\load\sis3\results\controlled-pool10-r2-20261128-134459-777"
+"pool10","2","create","10","1000","17.462324","223.42748099999994","422.1810175200001","0","952.8419685152503","2635","0","99","True","C:\Users\HUAWEI\Desktop\coding\pastebin\load\sis3\results\controlled-pool10-r2-20261128-134459-777"

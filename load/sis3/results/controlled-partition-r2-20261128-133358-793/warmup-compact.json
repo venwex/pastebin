@@ -1,0 +1,36 @@
+[
+  {
+    "operation": "get",
+    "mode": "partition",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s",
+    "latency_ms": {
+      "p(99)": 17.244565,
+      "max": 112.809192,
+      "avg": 2.523899767474416,
+      "med": 1.780064,
+      "p(95)": 4.63534
+    },
+    "failed": {
+      "fails": 30001,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "count": 30001,
+      "rate": 1000.028956206592
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  {
+    "operation": "create",
+    "mode": "partition",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s"
+  }
+]

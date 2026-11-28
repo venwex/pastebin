@@ -1,0 +1,3 @@
+﻿"Variant","Repeat","Operation","Pool","TargetRPS","p50_ms","p95_ms","p99_ms","ErrorRate","SuccessRPS","Dropped","WarmupExit","MeasurementExit","ReplicationStateValid","Results"
+"partition","2","get","50","1000","6.1773245","45.9410745","121.62223125","0","994.460516918174","324","0","99","True","C:\Users\HUAWEI\Desktop\coding\pastebin\load\sis3\results\controlled-partition-r2-20261128-133358-793"
+"partition","2","create","50","1000","15.845402","88.7215475","204.9225517000001","0","986.711603781118","790","0","99","True","C:\Users\HUAWEI\Desktop\coding\pastebin\load\sis3\results\controlled-partition-r2-20261128-133358-793"

@@ -1,0 +1,6 @@
+{
+    "scope":  "Fresh-seed test; GET-only warmup, CREATE startup included. No CPU/disk isolation. Replication checked at boundaries, not continuously.",
+    "warmup_exit":  99,
+    "replication_state_valid":  true,
+    "measurement_exit":  99
+}

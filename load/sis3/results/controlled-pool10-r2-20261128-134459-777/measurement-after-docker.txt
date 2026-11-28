@@ -1,0 +1,5 @@
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+cae0a4c3c589   pastebin-app-1          0.00%     31.69MiB / 7.649GiB   0.40%     236MB / 333MB    0B / 0B          21
+dc56bd237bc5   pastebin-postgres-1     0.19%     783.8MiB / 7.649GiB   10.01%    948MB / 2.37GB   606MB / 8.58GB   36
+e5e685fa5fb3   pastebin-prometheus-1   0.77%     25.38MiB / 7.649GiB   0.32%     358kB / 53.5kB   80MB / 2.15MB    13
+1244ae628b28   pastebin-grafana-1      2.35%     262.1MiB / 7.649GiB   3.35%     236kB / 24.9kB   891MB / 1.16MB   160

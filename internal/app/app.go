@@ -113,7 +113,7 @@ func Run() {
 		log.Println("Connected to PostgreSQL read replica")
 	}
 
-	// Redis, РµСЃР»Рё РЅРµРґРѕСЃС‚СѓРїРµРЅ РїСЂРё Р·Р°РїСѓСЃРєРµ вЂ” СЂР°Р±РѕС‚Р°РµРј Р±РµР· РєСЌС€Р°.
+	// Redis
 	var cache service.Cache
 
 	if os.Getenv("CACHE_ENABLED") != "false" {
@@ -129,7 +129,6 @@ func Run() {
 		log.Println("Cache disabled: reading directly from PostgreSQL")
 	}
 
-	// РћР±С‰РёРµ repository Рё service
 	repo := repository.NewRepository(pool, readPool)
 	svc := service.NewService(repo, cache)
 
@@ -188,7 +187,6 @@ func Run() {
 		}
 	}
 
-	// Р”Р°С‘Рј С‚РµРєСѓС‰РёРј Р·Р°РїСЂРѕСЃР°Рј РґРѕ 5 СЃРµРєСѓРЅРґ РЅР° Р·Р°РІРµСЂС€РµРЅРёРµ.
 	shutdownCtx, cancelShutdown := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancelShutdown()
 

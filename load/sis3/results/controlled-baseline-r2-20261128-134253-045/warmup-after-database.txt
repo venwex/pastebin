@@ -1,0 +1,6 @@
+2026-11-28 08:43:50.312643+00
+100000
+100000
+Client|ClientRead|21
+Timeout|VacuumDelay|1
+||1

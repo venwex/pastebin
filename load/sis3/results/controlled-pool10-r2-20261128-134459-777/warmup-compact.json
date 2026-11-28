@@ -1,0 +1,36 @@
+[
+  {
+    "operation": "get",
+    "mode": "pool10",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s",
+    "latency_ms": {
+      "avg": 2.4380595415333537,
+      "med": 1.8473015,
+      "p(95)": 3.1315184999999985,
+      "p(99)": 15.679343829999905,
+      "max": 97.953922
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 30000
+    },
+    "successful": {
+      "count": 30000,
+      "rate": 999.9923395920156
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  {
+    "operation": "create",
+    "mode": "pool10",
+    "phase": "warmup",
+    "requested_rps": 1000,
+    "duration": "30s"
+  }
+]

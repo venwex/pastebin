@@ -1,0 +1,7 @@
+2026-11-28 08:41:43.471053+00
+100000
+100000
+streaming|async|00:00:00.010002
+Client|ClientRead|1
+IO|DataFileRead|1
+||1

@@ -1,0 +1,56 @@
+[
+  {
+    "operation": "get",
+    "mode": "partition",
+    "phase": "measurement",
+    "requested_rps": 1000,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 6.1773245,
+      "p(95)": 45.9410745,
+      "p(99)": 121.62223125,
+      "max": 531.547581,
+      "avg": 13.485150509551627
+    },
+    "failed": {
+      "fails": 59676,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "rate": 994.460516918174,
+      "count": 59676
+    },
+    "dropped": {
+      "count": 324,
+      "rate": 5.399242701948662
+    }
+  },
+  {
+    "operation": "create",
+    "mode": "partition",
+    "phase": "measurement",
+    "requested_rps": 1000,
+    "duration": "60s",
+    "latency_ms": {
+      "p(95)": 88.7215475,
+      "p(99)": 204.9225517000001,
+      "max": 563.116066,
+      "avg": 28.87104271822796,
+      "med": 15.845402
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 59211
+    },
+    "successful": {
+      "count": 59211,
+      "rate": 986.711603781118
+    },
+    "dropped": {
+      "count": 790,
+      "rate": 13.164820168331614
+    }
+  }
+]
