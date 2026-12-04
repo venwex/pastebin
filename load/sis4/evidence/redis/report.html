@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"><style>body{font:16px system-ui;margin:32px}table{border-collapse:collapse}th,td{padding:10px;border:1px solid #ccc}th{background:#eee}</style>
+</head><body>
+<h1>SIS4 Redis</h1><p>900/100 is the default; actual requested rates are in TargetRPS. Latencies are milliseconds. Each repeat is separate. Exit 99 indicates failed thresholds; dropped iterations were not sent to the server. ErrorRate=0 alone is not a clean pass. See conditions.json and per-repeat status.json.</p>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Repeat</th><th>Operation</th><th>TargetRPS</th><th>p50_ms</th><th>p95_ms</th><th>p99_ms</th><th>ErrorRate</th><th>SuccessRPS</th><th>Dropped</th><th>WarmupExit</th><th>MeasurementExit</th><th>ReplicationStreamingAfter</th></tr>
+<tr><td>1</td><td>get</td><td>900</td><td>1.147611</td><td>3.873633</td><td>13.613288</td><td>0</td><td>900.0642630849715</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+<tr><td>1</td><td>create</td><td>100</td><td>3.8143244999999997</td><td>13.640704600000012</td><td>39.125387190000126</td><td>0</td><td>100.00528839298954</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+<tr><td>2</td><td>get</td><td>900</td><td>0.899552</td><td>2.397227</td><td>9.678364</td><td>0</td><td>900.0748570312173</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+<tr><td>2</td><td>create</td><td>100</td><td>3.210435</td><td>8.023356</td><td>37.313043</td><td>0</td><td>100.0231332205762</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+<tr><td>3</td><td>get</td><td>900</td><td>0.920932</td><td>2.397481</td><td>7.487598</td><td>0</td><td>900.0000366009904</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+<tr><td>3</td><td>create</td><td>100</td><td>5.246086</td><td>11.790051</td><td>37.310927</td><td>0</td><td>100.01481860785066</td><td>0</td><td>0</td><td>0</td><td>True</td></tr>
+</table>
+</body></html>

@@ -1,0 +1,6 @@
+﻿2026/12/04 06:30:14 Primary pool MaxConns=50
+2026/12/04 06:30:14 Connected to PostgreSQL
+2026/12/04 06:30:14 Connected to PostgreSQL read replica
+2026/12/04 06:30:14 Cache disabled: reading directly from PostgreSQL
+2026/12/04 06:30:14 gRPC disabled
+2026/12/04 06:30:14 Starting HTTP server on :8080

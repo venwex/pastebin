@@ -1,0 +1,8 @@
+{
+    "complete":  true,
+    "warmupExit":  99,
+    "endUtc":  "2026-12-04T06:32:08.9045561Z",
+    "replicationStreamingAfter":  true,
+    "startUtc":  "2026-12-04T06:31:03.9099910Z",
+    "measurementExit":  0
+}

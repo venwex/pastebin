@@ -1,0 +1,58 @@
+﻿[
+  {
+    "operation": "get",
+    "repeat": "3",
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 0.522109,
+      "p(95)": 1.423528,
+      "p(99)": 9.380567,
+      "max": 82.44132,
+      "avg": 0.8829096566174799
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0451407497522
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  {
+    "operation": "create",
+    "repeat": "3",
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 4.10367249616666,
+      "med": 2.5668265,
+      "p(95)": 7.258572450000003,
+      "p(99)": 33.370712910000314,
+      "max": 203.083245
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6000
+    },
+    "successful": {
+      "count": 6000,
+      "rate": 100.00316372842194
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  }
+]

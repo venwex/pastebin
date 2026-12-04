@@ -1,0 +1,7 @@
+{
+    "keyspace_misses":  27980,
+    "keyspace_hits":  26021,
+    "evicted_keys":  0,
+    "hit_ratio":  0.48186144701024053,
+    "expired_keys":  0
+}

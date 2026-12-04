@@ -1,0 +1,48 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "migrate-views",
+    "namespace": "pastebin-sis4"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 180,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "containers": [
+          {
+            "name": "migrate",
+            "image": "pastebin-sis4:views",
+            "imagePullPolicy": "Never",
+            "command": [
+              "/app/goose"
+            ],
+            "args": [
+              "-dir",
+              "/migrations",
+              "up-to",
+              "20261204000100"
+            ],
+            "env": [
+              {
+                "name": "GOOSE_DRIVER",
+                "value": "postgres"
+              },
+              {
+                "name": "GOOSE_DBSTRING",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "database",
+                    "key": "DATABASE_URL"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

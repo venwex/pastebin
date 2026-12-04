@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"><style>body{font:16px system-ui;margin:24px}td,th{padding:10px;border:1px solid #ccc}table{border-collapse:collapse}</style>
+</head><body>
+<h1>SIS4 final checks</h1><p>PASS only means the named check succeeded. See measurement-compact.json for HTTP latency, errors and dropped load; hpa-backlog.json for pending events. If error.txt exists, the script stopped early.</p>
+<table>
+<colgroup><col/><col/><col/></colgroup>
+<tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+<tr><td>HPA requested and reached two ready app pods during load</td><td>PASS</td><td>maxDesired=2; maxReady=2; k6 exit=0</td></tr>
+</table>
+</body></html>

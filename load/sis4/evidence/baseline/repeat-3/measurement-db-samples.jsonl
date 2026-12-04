@@ -1,0 +1,23 @@
+﻿{"time" : "2026-12-04T06:31:05.733499+00:00", "activity" : [{"state":"active","wait_event_type":"IO","wait_event":"WalSync","count":1}, 
+ {"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":6}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:11.346349+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":8}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":3256}]}
+{"time" : "2026-12-04T06:31:17.019133+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":10}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:22.744099+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":10}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":7176}]}
+{"time" : "2026-12-04T06:31:28.425789+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":10}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:34.084944+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":10}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:39.795013+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":10}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:45.443359+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":17}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":2952}]}
+{"time" : "2026-12-04T06:31:51.089819+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":17}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:31:56.799171+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":17}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:32:02.665862+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":17}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}

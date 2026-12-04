@@ -1,0 +1,137 @@
+﻿
+         /\      Grafana   /тА╛тА╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   тА╛тА╛\ 
+  /          \   |   (  |  (тА╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 40s max duration (incl. graceful stop):
+              * get: 900.00 iterations/s for 30s (maxVUs: 200, exec: readPaste, gracefulStop: 10s)
+
+
+running (00.9s), 001/200 VUs, 849 complete and 0 interrupted iterations
+get    [   3% ] 001/200 VUs  00.9s/30s  900.00 iters/s
+
+running (01.9s), 001/200 VUs, 1750 complete and 0 interrupted iterations
+get    [   6% ] 001/200 VUs  01.9s/30s  900.00 iters/s
+
+running (02.9s), 002/200 VUs, 2649 complete and 0 interrupted iterations
+get    [  10% ] 001/200 VUs  02.9s/30s  900.00 iters/s
+
+running (03.9s), 001/200 VUs, 3549 complete and 0 interrupted iterations
+get    [  13% ] 001/200 VUs  03.9s/30s  900.00 iters/s
+
+running (04.9s), 001/200 VUs, 4449 complete and 0 interrupted iterations
+get    [  16% ] 001/200 VUs  04.9s/30s  900.00 iters/s
+
+running (05.9s), 001/200 VUs, 5349 complete and 0 interrupted iterations
+get    [  20% ] 001/200 VUs  05.9s/30s  900.00 iters/s
+
+running (06.9s), 002/200 VUs, 6248 complete and 0 interrupted iterations
+get    [  23% ] 002/200 VUs  06.9s/30s  900.00 iters/s
+
+running (07.9s), 002/200 VUs, 7148 complete and 0 interrupted iterations
+get    [  26% ] 002/200 VUs  07.9s/30s  900.00 iters/s
+
+running (08.9s), 001/200 VUs, 8049 complete and 0 interrupted iterations
+get    [  30% ] 001/200 VUs  08.9s/30s  900.00 iters/s
+
+running (09.9s), 001/200 VUs, 8949 complete and 0 interrupted iterations
+get    [  33% ] 001/200 VUs  09.9s/30s  900.00 iters/s
+
+running (10.9s), 001/200 VUs, 9849 complete and 0 interrupted iterations
+get    [  36% ] 001/200 VUs  10.9s/30s  900.00 iters/s
+
+running (11.9s), 002/200 VUs, 10749 complete and 0 interrupted iterations
+get    [  40% ] 002/200 VUs  11.9s/30s  900.00 iters/s
+
+running (12.9s), 002/200 VUs, 11648 complete and 0 interrupted iterations
+get    [  43% ] 002/200 VUs  12.9s/30s  900.00 iters/s
+
+running (13.9s), 001/200 VUs, 12549 complete and 0 interrupted iterations
+get    [  46% ] 001/200 VUs  13.9s/30s  900.00 iters/s
+
+running (14.9s), 001/200 VUs, 13450 complete and 0 interrupted iterations
+get    [  50% ] 001/200 VUs  14.9s/30s  900.00 iters/s
+
+running (15.9s), 003/200 VUs, 14348 complete and 0 interrupted iterations
+get    [  53% ] 003/200 VUs  15.9s/30s  900.00 iters/s
+
+running (16.9s), 001/200 VUs, 15249 complete and 0 interrupted iterations
+get    [  56% ] 001/200 VUs  16.9s/30s  900.00 iters/s
+
+running (17.9s), 002/200 VUs, 16149 complete and 0 interrupted iterations
+get    [  60% ] 002/200 VUs  17.9s/30s  900.00 iters/s
+
+running (18.9s), 002/200 VUs, 17048 complete and 0 interrupted iterations
+get    [  63% ] 002/200 VUs  18.9s/30s  900.00 iters/s
+
+running (19.9s), 002/200 VUs, 17949 complete and 0 interrupted iterations
+get    [  66% ] 002/200 VUs  19.9s/30s  900.00 iters/s
+
+running (20.9s), 001/200 VUs, 18849 complete and 0 interrupted iterations
+get    [  70% ] 001/200 VUs  20.9s/30s  900.00 iters/s
+
+running (21.9s), 002/200 VUs, 19748 complete and 0 interrupted iterations
+get    [  73% ] 002/200 VUs  21.9s/30s  900.00 iters/s
+
+running (22.9s), 001/200 VUs, 20649 complete and 0 interrupted iterations
+get    [  76% ] 001/200 VUs  22.9s/30s  900.00 iters/s
+
+running (23.9s), 002/200 VUs, 21548 complete and 0 interrupted iterations
+get    [  80% ] 002/200 VUs  23.9s/30s  900.00 iters/s
+
+running (24.9s), 002/200 VUs, 22449 complete and 0 interrupted iterations
+get    [  83% ] 002/200 VUs  24.9s/30s  900.00 iters/s
+
+running (25.9s), 001/200 VUs, 23349 complete and 0 interrupted iterations
+get    [  86% ] 001/200 VUs  25.9s/30s  900.00 iters/s
+
+running (26.9s), 001/200 VUs, 24249 complete and 0 interrupted iterations
+get    [  90% ] 001/200 VUs  26.9s/30s  900.00 iters/s
+
+running (27.9s), 000/200 VUs, 25150 complete and 0 interrupted iterations
+get    [  93% ] 000/200 VUs  27.9s/30s  900.00 iters/s
+
+running (28.9s), 000/200 VUs, 26049 complete and 0 interrupted iterations
+get    [  96% ] 000/200 VUs  28.9s/30s  900.00 iters/s
+
+running (29.9s), 001/200 VUs, 26949 complete and 0 interrupted iterations
+get    [ 100% ] 001/200 VUs  29.9s/30s  900.00 iters/s
+[
+  {
+    "operation": "get",
+    "repeat": "2",
+    "mode": "sis4-redis",
+    "phase": "warmup",
+    "requested_rps": 900,
+    "duration": "30s",
+    "latency_ms": {
+      "avg": 1.413720348962965,
+      "med": 0.924565,
+      "p(95)": 2.3594163,
+      "p(99)": 8.084783349999956,
+      "max": 110.603596
+    },
+    "failed": {
+      "fails": 27000,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "count": 27000,
+      "rate": 900.0384464922996
+    },
+    "dropped": {
+      "rate": 0,
+      "count": 0
+    }
+  }
+]
+
+running (30.0s), 000/200 VUs, 27000 complete and 0 interrupted iterations
+get  тЬУ [ 100% ] 000/200 VUs  30s  900.00 iters/s

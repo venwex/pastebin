@@ -1,0 +1,8 @@
+kubectl failed: apply -f C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis4-final\results\20261204-221713-938\metrics-server.yaml
+C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis4-final\Run.ps1:10 знак:26
++ ... ITCODE -ne 0){throw "kubectl failed: $($Arguments -join ' ')"};return ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (kubectl failed:...ics-server.yaml:String) [], RuntimeException
+    + FullyQualifiedErrorId : kubectl failed: apply -f C:\Users\HUAWEI\Documents\ChatGPT\sis 2 highload\sis4-final\results\20261204-221713-938\metrics-server.yaml
+ 
+

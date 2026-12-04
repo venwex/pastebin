@@ -1,0 +1,12 @@
+﻿{"time" : "2026-12-04T06:28:04.494611+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":56}]}
+{"time" : "2026-12-04T06:28:10.143159+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:28:15.788522+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:28:21.454266+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:28:27.040371+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:28:32.680942+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}

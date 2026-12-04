@@ -1,0 +1,8 @@
+FROM golang:1.26 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+RUN CGO_ENABLED=0 go build -mod=mod -o /goose github.com/pressly/goose/v3/cmd/goose
+FROM alpine:3.22
+COPY --from=build /goose /usr/local/bin/goose
+ENTRYPOINT ["goose"]

@@ -1,0 +1,317 @@
+﻿
+         /\      Grafana   /тА╛тА╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   тА╛тА╛\ 
+  /          \   |   (  |  (тА╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 400 max VUs, 1m10s max duration (incl. graceful stop):
+              * create: 100.00 iterations/s for 1m0s (maxVUs: 200, exec: createPaste, gracefulStop: 10s)
+              * get: 900.00 iterations/s for 1m0s (maxVUs: 200, exec: readPaste, gracefulStop: 10s)
+
+
+running (0m00.9s), 003/400 VUs, 899 complete and 0 interrupted iterations
+create   [   2% ] 001/200 VUs  0m00.9s/1m0s  100.00 iters/s
+get      [   2% ] 002/200 VUs  0m00.9s/1m0s  900.00 iters/s
+
+running (0m01.9s), 003/400 VUs, 1899 complete and 0 interrupted iterations
+create   [   3% ] 002/200 VUs  0m01.9s/1m0s  100.00 iters/s
+get      [   3% ] 001/200 VUs  0m01.9s/1m0s  900.00 iters/s
+
+running (0m02.9s), 002/400 VUs, 2900 complete and 0 interrupted iterations
+create   [   5% ] 001/200 VUs  0m02.9s/1m0s  100.00 iters/s
+get      [   5% ] 001/200 VUs  0m02.9s/1m0s  900.00 iters/s
+
+running (0m03.9s), 003/400 VUs, 3900 complete and 0 interrupted iterations
+create   [   7% ] 001/200 VUs  0m03.9s/1m0s  100.00 iters/s
+get      [   7% ] 002/200 VUs  0m03.9s/1m0s  900.00 iters/s
+
+running (0m04.9s), 003/400 VUs, 4899 complete and 0 interrupted iterations
+create   [   8% ] 001/200 VUs  0m04.9s/1m0s  100.00 iters/s
+get      [   8% ] 002/200 VUs  0m04.9s/1m0s  900.00 iters/s
+
+running (0m05.9s), 002/400 VUs, 5900 complete and 0 interrupted iterations
+create   [  10% ] 001/200 VUs  0m05.9s/1m0s  100.00 iters/s
+get      [  10% ] 001/200 VUs  0m05.9s/1m0s  900.00 iters/s
+
+running (0m06.9s), 001/400 VUs, 6901 complete and 0 interrupted iterations
+create   [  12% ] 001/200 VUs  0m06.9s/1m0s  100.00 iters/s
+get      [  12% ] 000/200 VUs  0m06.9s/1m0s  900.00 iters/s
+
+running (0m07.9s), 002/400 VUs, 7900 complete and 0 interrupted iterations
+create   [  13% ] 001/200 VUs  0m07.9s/1m0s  100.00 iters/s
+get      [  13% ] 001/200 VUs  0m07.9s/1m0s  900.00 iters/s
+
+running (0m08.9s), 001/400 VUs, 8900 complete and 0 interrupted iterations
+create   [  15% ] 000/200 VUs  0m08.9s/1m0s  100.00 iters/s
+get      [  15% ] 001/200 VUs  0m08.9s/1m0s  900.00 iters/s
+
+running (0m09.9s), 001/400 VUs, 9901 complete and 0 interrupted iterations
+create   [  17% ] 001/200 VUs  0m09.9s/1m0s  100.00 iters/s
+get      [  17% ] 000/200 VUs  0m09.9s/1m0s  900.00 iters/s
+
+running (0m10.9s), 006/400 VUs, 10896 complete and 0 interrupted iterations
+create   [  18% ] 002/200 VUs  0m10.9s/1m0s  100.00 iters/s
+get      [  18% ] 004/200 VUs  0m10.9s/1m0s  900.00 iters/s
+
+running (0m11.9s), 002/400 VUs, 11900 complete and 0 interrupted iterations
+create   [  20% ] 001/200 VUs  0m11.9s/1m0s  100.00 iters/s
+get      [  20% ] 001/200 VUs  0m11.9s/1m0s  900.00 iters/s
+
+running (0m12.9s), 002/400 VUs, 12900 complete and 0 interrupted iterations
+create   [  22% ] 001/200 VUs  0m12.9s/1m0s  100.00 iters/s
+get      [  22% ] 000/200 VUs  0m12.9s/1m0s  900.00 iters/s
+
+running (0m13.9s), 003/400 VUs, 13899 complete and 0 interrupted iterations
+create   [  23% ] 001/200 VUs  0m13.9s/1m0s  100.00 iters/s
+get      [  23% ] 002/200 VUs  0m13.9s/1m0s  900.00 iters/s
+
+running (0m14.9s), 002/400 VUs, 14900 complete and 0 interrupted iterations
+create   [  25% ] 001/200 VUs  0m14.9s/1m0s  100.00 iters/s
+get      [  25% ] 001/200 VUs  0m14.9s/1m0s  900.00 iters/s
+
+running (0m15.9s), 002/400 VUs, 15900 complete and 0 interrupted iterations
+create   [  27% ] 001/200 VUs  0m15.9s/1m0s  100.00 iters/s
+get      [  27% ] 001/200 VUs  0m15.9s/1m0s  900.00 iters/s
+
+running (0m16.9s), 003/400 VUs, 16900 complete and 0 interrupted iterations
+create   [  28% ] 001/200 VUs  0m16.9s/1m0s  100.00 iters/s
+get      [  28% ] 002/200 VUs  0m16.9s/1m0s  900.00 iters/s
+
+running (0m17.9s), 003/400 VUs, 17899 complete and 0 interrupted iterations
+create   [  30% ] 001/200 VUs  0m17.9s/1m0s  100.00 iters/s
+get      [  30% ] 002/200 VUs  0m17.9s/1m0s  900.00 iters/s
+
+running (0m18.9s), 002/400 VUs, 18900 complete and 0 interrupted iterations
+create   [  32% ] 001/200 VUs  0m18.9s/1m0s  100.00 iters/s
+get      [  32% ] 001/200 VUs  0m18.9s/1m0s  900.00 iters/s
+
+running (0m19.9s), 002/400 VUs, 19900 complete and 0 interrupted iterations
+create   [  33% ] 001/200 VUs  0m19.9s/1m0s  100.00 iters/s
+get      [  33% ] 001/200 VUs  0m19.9s/1m0s  900.00 iters/s
+
+running (0m20.9s), 002/400 VUs, 20900 complete and 0 interrupted iterations
+create   [  35% ] 001/200 VUs  0m20.9s/1m0s  100.00 iters/s
+get      [  35% ] 001/200 VUs  0m20.9s/1m0s  900.00 iters/s
+
+running (0m21.9s), 002/400 VUs, 21901 complete and 0 interrupted iterations
+create   [  37% ] 001/200 VUs  0m21.9s/1m0s  100.00 iters/s
+get      [  37% ] 001/200 VUs  0m21.9s/1m0s  900.00 iters/s
+
+running (0m22.9s), 003/400 VUs, 22899 complete and 0 interrupted iterations
+create   [  38% ] 001/200 VUs  0m22.9s/1m0s  100.00 iters/s
+get      [  38% ] 002/200 VUs  0m22.9s/1m0s  900.00 iters/s
+
+running (0m23.9s), 002/400 VUs, 23901 complete and 0 interrupted iterations
+create   [  40% ] 001/200 VUs  0m23.9s/1m0s  100.00 iters/s
+get      [  40% ] 001/200 VUs  0m23.9s/1m0s  900.00 iters/s
+
+running (0m24.9s), 002/400 VUs, 24900 complete and 0 interrupted iterations
+create   [  42% ] 001/200 VUs  0m24.9s/1m0s  100.00 iters/s
+get      [  42% ] 001/200 VUs  0m24.9s/1m0s  900.00 iters/s
+
+running (0m25.9s), 002/400 VUs, 25901 complete and 0 interrupted iterations
+create   [  43% ] 001/200 VUs  0m25.9s/1m0s  100.00 iters/s
+get      [  43% ] 001/200 VUs  0m25.9s/1m0s  900.00 iters/s
+
+running (0m26.9s), 002/400 VUs, 26901 complete and 0 interrupted iterations
+create   [  45% ] 001/200 VUs  0m26.9s/1m0s  100.00 iters/s
+get      [  45% ] 001/200 VUs  0m26.9s/1m0s  900.00 iters/s
+
+running (0m27.9s), 003/400 VUs, 27900 complete and 0 interrupted iterations
+create   [  47% ] 001/200 VUs  0m27.9s/1m0s  100.00 iters/s
+get      [  47% ] 002/200 VUs  0m27.9s/1m0s  900.00 iters/s
+
+running (0m28.9s), 003/400 VUs, 28900 complete and 0 interrupted iterations
+create   [  48% ] 001/200 VUs  0m28.9s/1m0s  100.00 iters/s
+get      [  48% ] 002/200 VUs  0m28.9s/1m0s  900.00 iters/s
+
+running (0m29.9s), 002/400 VUs, 29900 complete and 0 interrupted iterations
+create   [  50% ] 001/200 VUs  0m29.9s/1m0s  100.00 iters/s
+get      [  50% ] 002/200 VUs  0m29.9s/1m0s  900.00 iters/s
+
+running (0m30.9s), 001/400 VUs, 30901 complete and 0 interrupted iterations
+create   [  52% ] 001/200 VUs  0m30.9s/1m0s  100.00 iters/s
+get      [  52% ] 001/200 VUs  0m30.9s/1m0s  900.00 iters/s
+
+running (0m31.9s), 001/400 VUs, 31900 complete and 0 interrupted iterations
+create   [  53% ] 001/200 VUs  0m31.9s/1m0s  100.00 iters/s
+get      [  53% ] 000/200 VUs  0m31.9s/1m0s  900.00 iters/s
+
+running (0m32.9s), 002/400 VUs, 32900 complete and 0 interrupted iterations
+create   [  55% ] 001/200 VUs  0m32.9s/1m0s  100.00 iters/s
+get      [  55% ] 001/200 VUs  0m32.9s/1m0s  900.00 iters/s
+
+running (0m33.9s), 003/400 VUs, 33899 complete and 0 interrupted iterations
+create   [  57% ] 001/200 VUs  0m33.9s/1m0s  100.00 iters/s
+get      [  57% ] 002/200 VUs  0m33.9s/1m0s  900.00 iters/s
+
+running (0m34.9s), 002/400 VUs, 34903 complete and 0 interrupted iterations
+create   [  58% ] 001/200 VUs  0m34.9s/1m0s  100.00 iters/s
+get      [  58% ] 001/200 VUs  0m34.9s/1m0s  900.00 iters/s
+
+running (0m35.9s), 003/400 VUs, 35899 complete and 0 interrupted iterations
+create   [  60% ] 001/200 VUs  0m35.9s/1m0s  100.00 iters/s
+get      [  60% ] 002/200 VUs  0m35.9s/1m0s  900.00 iters/s
+
+running (0m36.9s), 003/400 VUs, 36899 complete and 0 interrupted iterations
+create   [  62% ] 001/200 VUs  0m36.9s/1m0s  100.00 iters/s
+get      [  62% ] 002/200 VUs  0m36.9s/1m0s  900.00 iters/s
+
+running (0m37.9s), 002/400 VUs, 37900 complete and 0 interrupted iterations
+create   [  63% ] 001/200 VUs  0m37.9s/1m0s  100.00 iters/s
+get      [  63% ] 001/200 VUs  0m37.9s/1m0s  900.00 iters/s
+
+running (0m38.9s), 002/400 VUs, 38900 complete and 0 interrupted iterations
+create   [  65% ] 001/200 VUs  0m38.9s/1m0s  100.00 iters/s
+get      [  65% ] 001/200 VUs  0m38.9s/1m0s  900.00 iters/s
+
+running (0m39.9s), 002/400 VUs, 39900 complete and 0 interrupted iterations
+create   [  67% ] 001/200 VUs  0m39.9s/1m0s  100.00 iters/s
+get      [  67% ] 001/200 VUs  0m39.9s/1m0s  900.00 iters/s
+
+running (0m40.9s), 003/400 VUs, 40899 complete and 0 interrupted iterations
+create   [  68% ] 001/200 VUs  0m40.9s/1m0s  100.00 iters/s
+get      [  68% ] 002/200 VUs  0m40.9s/1m0s  900.00 iters/s
+
+running (0m41.9s), 002/400 VUs, 41900 complete and 0 interrupted iterations
+create   [  70% ] 001/200 VUs  0m41.9s/1m0s  100.00 iters/s
+get      [  70% ] 001/200 VUs  0m41.9s/1m0s  900.00 iters/s
+
+running (0m42.9s), 002/400 VUs, 42900 complete and 0 interrupted iterations
+create   [  72% ] 001/200 VUs  0m42.9s/1m0s  100.00 iters/s
+get      [  72% ] 001/200 VUs  0m42.9s/1m0s  900.00 iters/s
+
+running (0m43.9s), 002/400 VUs, 43900 complete and 0 interrupted iterations
+create   [  73% ] 001/200 VUs  0m43.9s/1m0s  100.00 iters/s
+get      [  73% ] 001/200 VUs  0m43.9s/1m0s  900.00 iters/s
+
+running (0m44.9s), 002/400 VUs, 44900 complete and 0 interrupted iterations
+create   [  75% ] 001/200 VUs  0m44.9s/1m0s  100.00 iters/s
+get      [  75% ] 001/200 VUs  0m44.9s/1m0s  900.00 iters/s
+
+running (0m45.9s), 003/400 VUs, 45900 complete and 0 interrupted iterations
+create   [  77% ] 001/200 VUs  0m45.9s/1m0s  100.00 iters/s
+get      [  77% ] 001/200 VUs  0m45.9s/1m0s  900.00 iters/s
+
+running (0m46.9s), 002/400 VUs, 46900 complete and 0 interrupted iterations
+create   [  78% ] 001/200 VUs  0m46.9s/1m0s  100.00 iters/s
+get      [  78% ] 001/200 VUs  0m46.9s/1m0s  900.00 iters/s
+
+running (0m47.9s), 001/400 VUs, 47901 complete and 0 interrupted iterations
+create   [  80% ] 001/200 VUs  0m47.9s/1m0s  100.00 iters/s
+get      [  80% ] 000/200 VUs  0m47.9s/1m0s  900.00 iters/s
+
+running (0m48.9s), 001/400 VUs, 48900 complete and 0 interrupted iterations
+create   [  82% ] 001/200 VUs  0m48.9s/1m0s  100.00 iters/s
+get      [  82% ] 000/200 VUs  0m48.9s/1m0s  900.00 iters/s
+
+running (0m49.9s), 002/400 VUs, 49900 complete and 0 interrupted iterations
+create   [  83% ] 001/200 VUs  0m49.9s/1m0s  100.00 iters/s
+get      [  83% ] 001/200 VUs  0m49.9s/1m0s  900.00 iters/s
+
+running (0m50.9s), 002/400 VUs, 50900 complete and 0 interrupted iterations
+create   [  85% ] 001/200 VUs  0m50.9s/1m0s  100.00 iters/s
+get      [  85% ] 001/200 VUs  0m50.9s/1m0s  900.00 iters/s
+
+running (0m51.9s), 002/400 VUs, 51900 complete and 0 interrupted iterations
+create   [  87% ] 001/200 VUs  0m51.9s/1m0s  100.00 iters/s
+get      [  87% ] 001/200 VUs  0m51.9s/1m0s  900.00 iters/s
+
+running (0m52.9s), 002/400 VUs, 52900 complete and 0 interrupted iterations
+create   [  88% ] 001/200 VUs  0m52.9s/1m0s  100.00 iters/s
+get      [  88% ] 001/200 VUs  0m52.9s/1m0s  900.00 iters/s
+
+running (0m53.9s), 005/400 VUs, 53897 complete and 0 interrupted iterations
+create   [  90% ] 004/200 VUs  0m53.9s/1m0s  100.00 iters/s
+get      [  90% ] 001/200 VUs  0m53.9s/1m0s  900.00 iters/s
+
+running (0m54.9s), 006/400 VUs, 54897 complete and 0 interrupted iterations
+create   [  92% ] 004/200 VUs  0m54.9s/1m0s  100.00 iters/s
+get      [  92% ] 002/200 VUs  0m54.9s/1m0s  900.00 iters/s
+
+running (0m55.9s), 000/400 VUs, 55900 complete and 0 interrupted iterations
+create   [  93% ] 000/200 VUs  0m55.9s/1m0s  100.00 iters/s
+get      [  93% ] 001/200 VUs  0m55.9s/1m0s  900.00 iters/s
+
+running (0m56.9s), 002/400 VUs, 56900 complete and 0 interrupted iterations
+create   [  95% ] 001/200 VUs  0m56.9s/1m0s  100.00 iters/s
+get      [  95% ] 001/200 VUs  0m56.9s/1m0s  900.00 iters/s
+
+running (0m57.9s), 000/400 VUs, 57900 complete and 0 interrupted iterations
+create   [  97% ] 000/200 VUs  0m57.9s/1m0s  100.00 iters/s
+get      [  97% ] 000/200 VUs  0m57.9s/1m0s  900.00 iters/s
+
+running (0m58.9s), 002/400 VUs, 58900 complete and 0 interrupted iterations
+create   [  98% ] 001/200 VUs  0m58.9s/1m0s  100.00 iters/s
+get      [  98% ] 002/200 VUs  0m58.9s/1m0s  900.00 iters/s
+
+running (0m59.9s), 001/400 VUs, 59901 complete and 0 interrupted iterations
+create   [ 100% ] 001/200 VUs  0m59.9s/1m0s  100.00 iters/s
+get      [ 100% ] 000/200 VUs  0m59.9s/1m0s  900.00 iters/s
+[
+  {
+    "operation": "get",
+    "repeat": "2",
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 0.701084,
+      "p(95)": 1.706631,
+      "p(99)": 7.533197,
+      "max": 98.971399,
+      "avg": 0.9815371460713687
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0676953446047
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  {
+    "operation": "create",
+    "repeat": "2",
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "max": 330.000083,
+      "avg": 7.299719410598246,
+      "med": 3.195075,
+      "p(95)": 25.367643,
+      "p(99)": 85.780225
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "rate": 100.02233735973357,
+      "count": 6001
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  }
+]
+
+running (1m00.0s), 000/400 VUs, 60002 complete and 0 interrupted iterations
+create тЬУ [ 100% ] 000/200 VUs  1m0s  100.00 iters/s
+get    тЬУ [ 100% ] 000/200 VUs  1m0s  900.00 iters/s

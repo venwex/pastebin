@@ -1,0 +1,96 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "views-worker",
+    "namespace": "pastebin-sis4"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "views-worker"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "views-worker"
+        }
+      },
+      "spec": {
+        "terminationGracePeriodSeconds": 15,
+        "containers": [
+          {
+            "name": "views-worker",
+            "image": "pastebin-sis4:views",
+            "imagePullPolicy": "Never",
+            "command": [
+              "/app/views-worker"
+            ],
+            "env": [
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "database",
+                    "key": "DATABASE_URL"
+                  }
+                }
+              },
+              {
+                "name": "KAFKA_BROKERS",
+                "value": "kafka:9092"
+              },
+              {
+                "name": "KAFKA_TOPIC",
+                "value": "paste.views.v1"
+              },
+              {
+                "name": "KAFKA_GROUP",
+                "value": "paste-views-v1"
+              }
+            ],
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8081
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/livez",
+                "port": "http"
+              },
+              "periodSeconds": 5,
+              "failureThreshold": 30
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/livez",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/livez",
+                "port": "http"
+              },
+              "periodSeconds": 10
+            }
+          }
+        ]
+      }
+    }
+  }
+}

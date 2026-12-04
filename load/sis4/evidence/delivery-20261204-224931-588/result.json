@@ -1,0 +1,10 @@
+﻿{
+    "utc":  "2026-12-04T17:49:31.5802253Z",
+    "topic":  "sis4.views.20261204-194715-701.r1",
+    "group":  "sis4-views-20261204-194715-701-r1",
+    "lag":  0,
+    "processedEvents":  161962,
+    "totalViews":  161962,
+    "queueDrained":  true,
+    "note":  "Lag zero confirms consumed offsets, not absence of failed producer submissions or DLQ records. Global database counts include functional checks and previous tests."
+}

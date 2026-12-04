@@ -1,0 +1,12 @@
+﻿{
+    "seconds":  120,
+    "reset":  false,
+    "cpuTargetPercent":  60,
+    "getRps":  900,
+    "createRps":  100,
+    "viewMode":  "kafka",
+    "maxAppPods":  2,
+    "cache":  true,
+    "purpose":  "HPA smoke/load test, not controlled comparison with earlier seed-reset runs",
+    "primaryPoolPerApp":  30
+}

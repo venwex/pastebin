@@ -1,0 +1,7 @@
+2026/12/04 14:50:46 Primary pool MaxConns=50
+2026/12/04 14:50:46 Connected to PostgreSQL
+2026/12/04 14:50:46 Connected to PostgreSQL read replica
+2026/12/04 14:50:46 Connected to Redis
+2026/12/04 14:50:46 View analytics: Kafka; best-effort submission, idempotent consumer
+2026/12/04 14:50:46 gRPC disabled
+2026/12/04 14:50:46 Starting HTTP server on :8080

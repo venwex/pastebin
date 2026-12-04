@@ -1,0 +1,30 @@
+﻿[
+  {
+    "operation": "get",
+    "repeat": "1",
+    "mode": "sync",
+    "phase": "warmup",
+    "requested_rps": 900,
+    "duration": "30s",
+    "latency_ms": {
+      "avg": 6.874913972550395,
+      "med": 1.259569,
+      "p(95)": 28.753368999999992,
+      "p(99)": 134.91574946000003,
+      "max": 433.204929
+    },
+    "failed": {
+      "fails": 26995,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "count": 26995,
+      "rate": 899.8130613848859
+    },
+    "dropped": {
+      "count": 6,
+      "rate": 0.19999549428817615
+    }
+  }
+]

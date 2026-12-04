@@ -1,0 +1,13 @@
+﻿{"time" : "2026-12-04T06:30:28.250387+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:30:33.840048+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:30:39.484231+00:00", "activity" : [{"state":"active","wait_event_type":"Timeout","wait_event":"VacuumDelay","count":1}, 
+ {"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":48}]}
+{"time" : "2026-12-04T06:30:45.043048+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:30:50.782603+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}
+{"time" : "2026-12-04T06:30:56.352972+00:00", "activity" : [{"state":"active","wait_event_type":null,"wait_event":null,"count":1}, 
+ {"state":"idle","wait_event_type":"Client","wait_event":"ClientRead","count":1}], "replication" : [{"state":"streaming","sync_state":"async","lag_bytes":0}]}

@@ -1,0 +1,13 @@
+{
+    "distribution":  "uniform 80000 active seed pastes",
+    "seconds":  60,
+    "context":  "kind-pastebin-sis4",
+    "getRps":  900,
+    "createRps":  100,
+    "warmupSeconds":  30,
+    "vusPerOperation":  200,
+    "namespace":  "pastebin-sis4",
+    "repeats":  3,
+    "seedCount":  100000,
+    "startedUtc":  "2026-12-04T11:27:12.5974333Z"
+}

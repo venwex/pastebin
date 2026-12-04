@@ -1,0 +1,542 @@
+[
+  {
+    "operation": "get",
+    "repeat": 1,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "p(95)": 3.188307,
+      "p(99)": 18.941849,
+      "max": 132.199571,
+      "avg": 1.3150920066295015,
+      "med": 0.578661
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "rate": 899.9796106361845,
+      "count": 54001
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-1/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 1,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "max": 340.523967,
+      "avg": 7.571982294617582,
+      "med": 4.115798,
+      "p(95)": 21.360744,
+      "p(99)": 88.777972
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.01254871998191
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-1/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 2,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 0.701084,
+      "p(95)": 1.706631,
+      "p(99)": 7.533197,
+      "max": 98.971399,
+      "avg": 0.9815371460713687
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0676953446047
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-2/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 2,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 7.299719410598246,
+      "med": 3.195075,
+      "p(95)": 25.367643,
+      "p(99)": 85.780225,
+      "max": 330.000083
+    },
+    "failed": {
+      "passes": 0,
+      "fails": 6001,
+      "rate": 0
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.02233735973357
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-2/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 3,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 0.522109,
+      "p(95)": 1.423528,
+      "p(99)": 9.380567,
+      "max": 82.44132,
+      "avg": 0.8829096566174799
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0451407497522
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-3/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 3,
+    "mode": "sis4-baseline",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 4.10367249616666,
+      "med": 2.5668265,
+      "p(95)": 7.258572450000003,
+      "p(99)": 33.370712910000314,
+      "max": 203.083245
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6000
+    },
+    "successful": {
+      "count": 6000,
+      "rate": 100.00316372842194
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Baseline",
+    "source": "evidence/baseline/repeat-3/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 1,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 1.147611,
+      "p(95)": 3.873633,
+      "p(99)": 13.613288,
+      "max": 65.195512,
+      "avg": 1.6632711100164967
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0642630849715
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-1/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 1,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 3.8143244999999997,
+      "p(95)": 13.640704600000012,
+      "p(99)": 39.125387190000126,
+      "max": 74.928062,
+      "avg": 5.456302033833342
+    },
+    "failed": {
+      "passes": 0,
+      "fails": 6000,
+      "rate": 0
+    },
+    "successful": {
+      "count": 6000,
+      "rate": 100.00528839298954
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-1/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 2,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 1.3541524109553584,
+      "med": 0.899552,
+      "p(95)": 2.397227,
+      "p(99)": 9.678364,
+      "max": 145.430236
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0748570312173
+    },
+    "dropped": {
+      "rate": 0,
+      "count": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-2/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 2,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 4.433118456590557,
+      "med": 3.210435,
+      "p(95)": 8.023356,
+      "p(99)": 37.313043,
+      "max": 82.10585
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.0231332205762
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-2/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 3,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 1.1676261894594473,
+      "med": 0.920932,
+      "p(95)": 2.397481,
+      "p(99)": 7.487598,
+      "max": 40.037464
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 54001
+    },
+    "successful": {
+      "count": 54001,
+      "rate": 900.0000366009904
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-3/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 3,
+    "mode": "sis4-redis",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 6.565935236460582,
+      "med": 5.246086,
+      "p(95)": 11.790051,
+      "p(99)": 37.310927,
+      "max": 71.311556
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.01481860785066
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Redis",
+    "source": "evidence/redis/repeat-3/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 1,
+    "mode": "sync",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "med": 13.963313,
+      "p(95)": 140.72287764999987,
+      "p(99)": 287.54224282000007,
+      "max": 682.774471,
+      "avg": 36.608746602423636
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 53308
+    },
+    "successful": {
+      "count": 53308,
+      "rate": 888.3584318884604
+    },
+    "dropped": {
+      "count": 693,
+      "rate": 11.548592956004784
+    },
+    "variant": "Sync",
+    "source": "evidence/sync-kafka/sync-1/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 1,
+    "mode": "sync",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 40.02570495734038,
+      "med": 15.206198,
+      "p(95)": 167.154494,
+      "p(99)": 320.668929,
+      "max": 458.712026
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.00448243720737
+    },
+    "dropped": {
+      "rate": 0,
+      "count": 0
+    },
+    "variant": "Sync",
+    "source": "evidence/sync-kafka/sync-1/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 1,
+    "mode": "kafka",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 8.20234334984614,
+      "med": 6.4925545,
+      "p(95)": 13.471941099999968,
+      "p(99)": 77.43754558000012,
+      "max": 290.370719
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 53958
+    },
+    "successful": {
+      "rate": 899.1844019772623,
+      "count": 53958
+    },
+    "dropped": {
+      "count": 43,
+      "rate": 0.7165745447389132
+    },
+    "variant": "Kafka",
+    "source": "evidence/sync-kafka/kafka-1/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 1,
+    "mode": "kafka",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "60s",
+    "latency_ms": {
+      "avg": 12.038355664889192,
+      "med": 9.688067,
+      "p(95)": 28.611343,
+      "p(99)": 63.175826,
+      "max": 118.995028
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 6001
+    },
+    "successful": {
+      "count": 6001,
+      "rate": 100.00381030181903
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "Kafka",
+    "source": "evidence/sync-kafka/kafka-1/measurement-compact.json"
+  },
+  {
+    "operation": "get",
+    "repeat": 1,
+    "mode": "sis4-hpa",
+    "phase": "measurement",
+    "requested_rps": 900,
+    "duration": "120s",
+    "latency_ms": {
+      "avg": 5.572031035212625,
+      "med": 5.74049,
+      "p(95)": 7.741891,
+      "p(99)": 13.609819,
+      "max": 249.494715
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 108001
+    },
+    "successful": {
+      "count": 108001,
+      "rate": 899.9690893862179
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "HPA",
+    "source": "evidence/hpa/measurement-compact.json"
+  },
+  {
+    "operation": "create",
+    "repeat": 1,
+    "mode": "sis4-hpa",
+    "phase": "measurement",
+    "requested_rps": 100,
+    "duration": "120s",
+    "latency_ms": {
+      "avg": 15.000463844179674,
+      "med": 8.361426,
+      "p(95)": 67.060736,
+      "p(99)": 148.427469,
+      "max": 295.268073
+    },
+    "failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 12001
+    },
+    "successful": {
+      "count": 12001,
+      "rate": 100.0039725717725
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    },
+    "variant": "HPA",
+    "source": "evidence/hpa/measurement-compact.json"
+  }
+]

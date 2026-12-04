@@ -1,0 +1,30 @@
+﻿[
+  {
+    "operation": "get",
+    "repeat": "1",
+    "mode": "kafka",
+    "phase": "warmup",
+    "requested_rps": 900,
+    "duration": "30s",
+    "latency_ms": {
+      "avg": 1.344346036665304,
+      "med": 1.029963,
+      "p(95)": 1.882979,
+      "p(99)": 6.704503,
+      "max": 102.687943
+    },
+    "failed": {
+      "fails": 27001,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "rate": 899.6312339770686,
+      "count": 27001
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  }
+]

@@ -1,0 +1,34 @@
+﻿{
+    "spec":  {
+                 "scaleTargetRef":  {
+                                        "name":  "app",
+                                        "apiVersion":  "apps/v1",
+                                        "kind":  "Deployment"
+                                    },
+                 "minReplicas":  1,
+                 "metrics":  [
+                                 {
+                                     "resource":  {
+                                                      "target":  {
+                                                                     "averageUtilization":  60,
+                                                                     "type":  "Utilization"
+                                                                 },
+                                                      "name":  "cpu"
+                                                  },
+                                     "type":  "Resource"
+                                 }
+                             ],
+                 "maxReplicas":  2,
+                 "behavior":  {
+                                  "scaleDown":  {
+                                                    "stabilizationWindowSeconds":  60
+                                                }
+                              }
+             },
+    "metadata":  {
+                     "namespace":  "pastebin-sis4",
+                     "name":  "app"
+                 },
+    "apiVersion":  "autoscaling/v2",
+    "kind":  "HorizontalPodAutoscaler"
+}

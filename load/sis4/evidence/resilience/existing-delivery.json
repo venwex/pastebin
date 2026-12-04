@@ -1,0 +1,11 @@
+﻿{
+    "topic":  "sis4.views.20261204-194715-701.r1",
+    "expectedForOriginalRun":  53958,
+    "utc":  "2026-12-04T17:17:17.3033523Z",
+    "drained":  true,
+    "counts":  {
+                   "events":  53958,
+                   "views":  53958
+               },
+    "group":  "sis4-views-20261204-194715-701-r1"
+}

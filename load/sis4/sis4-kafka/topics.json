@@ -1,0 +1,28 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "create-view-topics",
+    "namespace": "pastebin-sis4"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 240,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "containers": [
+          {
+            "name": "topics",
+            "image": "apache/kafka:3.9.1",
+            "command": [
+              "bash",
+              "-ec",
+              "set -e\nfor i in $(seq 1 60); do\n if /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list; then break; fi\n sleep 3\ndone\nfor topic in paste.views.v1 paste.views.v1.dlq; do\n /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic \"$topic\" --partitions 3 --replication-factor 1\ndone\n/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe\n"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

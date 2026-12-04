@@ -1,0 +1,12 @@
+{
+    "warmupExit":  99,
+    "drained":  true,
+    "startUtc":  "2026-12-04T14:48:29.5124312Z",
+    "group":  "sis4-views-20261204-194715-701-r1",
+    "measurementExit":  99,
+    "endUtc":  "2026-12-04T14:49:36.8587188Z",
+    "topic":  "sis4.views.20261204-194715-701.r1",
+    "deliveryVerified":  true,
+    "replicationStreaming":  true,
+    "complete":  true
+}

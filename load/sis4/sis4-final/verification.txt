@@ -1,0 +1,2 @@
+PASS: PowerShell syntax; unique function names; HPA sample hook in existing k6 helper. Live cluster unavailable from agent (socket access denied).
+PASS: syntax and namespace routing, no empty or duplicate namespace arguments.

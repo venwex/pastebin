@@ -1,0 +1,60 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "migrate-baseline",
+    "namespace": "pastebin-sis4"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 180,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "containers": [
+          {
+            "name": "migrate",
+            "image": "pastebin-sis4-migrate:baseline",
+            "imagePullPolicy": "Never",
+            "env": [
+              {
+                "name": "GOOSE_DBSTRING",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "database",
+                    "key": "DATABASE_URL"
+                  }
+                }
+              },
+              {
+                "name": "GOOSE_DRIVER",
+                "value": "postgres"
+              }
+            ],
+            "args": [
+              "-dir",
+              "/migrations",
+              "up-to",
+              "20261127180000"
+            ],
+            "volumeMounts": [
+              {
+                "name": "migrations",
+                "mountPath": "/migrations",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "migrations",
+            "configMap": {
+              "name": "migrations"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

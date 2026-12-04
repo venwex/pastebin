@@ -1,0 +1,28 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "prometheus-config",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "prometheus.yml": "global:\n  scrape_interval: 5s\nscrape_configs:\n  - job_name: pastebin\n    kubernetes_sd_configs:\n      - role: pod\n        namespaces:\n          names: [pastebin-sis4]\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        regex: (app|views-worker)\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_container_port_name]\n        regex: http\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_phase]\n        regex: Running\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "grafana-dashboards",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "sis4.json": "{\"uid\":\"sis4-baseline\",\"title\":\"SIS4 — REST baseline\",\"schemaVersion\":39,\"version\":1,\"refresh\":\"5s\",\"time\":{\"from\":\"now-15m\",\"to\":\"now\"},\"panels\":[{\"id\":1,\"title\":\"REST: запросов/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":0,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (operation) (rate(pastebin_requests_total{protocol=\\\"rest\\\"}[1m]))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":2,\"title\":\"REST: p95 обработки\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":0,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.95, sum by (le, operation) (rate(pastebin_request_duration_seconds_bucket{protocol=\\\"rest\\\"}[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":3,\"title\":\"REST: p99 обработки\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":8,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.99, sum by (le, operation) (rate(pastebin_request_duration_seconds_bucket{protocol=\\\"rest\\\"}[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":4,\"title\":\"CREATE: p99 этапов\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":8,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.99, sum by (le, stage) (rate(pastebin_create_stage_duration_seconds_bucket[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":5,\"title\":\"Ошибки REST 5xx/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":16,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (operation) (rate(pastebin_requests_total{protocol=\\\"rest\\\",status=~\\\"5..\\\"}[1m]))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":6,\"title\":\"Приложение доступно для сбора метрик\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":16,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"short\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"up{job=\\\"pastebin\\\"}\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":7,\"title\":\"Статистика просмотров: отправка/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":24,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (mode,result) (rate(pastebin_view_submissions_total[1m]))\",\"legendFormat\":\"{{mode}}{{result}}\"}]},{\"id\":8,\"title\":\"Consumer: обработка/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":24,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (result) (rate(pastebin_view_processing_total[1m]))\",\"legendFormat\":\"{{mode}}{{result}}\"}]},{\"id\":9,\"title\":\"Consumer: p95 задержки обработки\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":32,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.95,sum by (le) (rate(pastebin_view_processing_delay_seconds_bucket[1m])))\",\"legendFormat\":\"{{mode}}{{result}}\"}]},{\"id\":10,\"title\":\"p95 отправки статистики\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":32,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.95,sum by (le,mode) (rate(pastebin_view_submission_duration_seconds_bucket[1m])))\",\"legendFormat\":\"{{mode}}{{result}}\"}]}]}"
+      }
+    }
+  ]
+}

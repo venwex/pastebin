@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Check":  "Original Kafka run delivery",
+        "Result":  "PASS",
+        "Detail":  "Stored events=53958; views=53958; expected=53958; lag=0"
+    },
+    {
+        "Check":  "GET succeeds while Redis is unavailable",
+        "Result":  "PASS",
+        "Detail":  "Verified"
+    },
+    {
+        "Check":  "GET during worker outage; event processed after recovery",
+        "Result":  "PASS",
+        "Detail":  "Verified"
+    },
+    {
+        "Check":  "Duplicate event increments views only once",
+        "Result":  "PASS",
+        "Detail":  "Verified"
+    }
+]

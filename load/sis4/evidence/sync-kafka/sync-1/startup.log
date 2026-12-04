@@ -1,0 +1,7 @@
+2026/12/04 14:48:13 Primary pool MaxConns=50
+2026/12/04 14:48:13 Connected to PostgreSQL
+2026/12/04 14:48:13 Connected to PostgreSQL read replica
+2026/12/04 14:48:13 Connected to Redis
+2026/12/04 14:48:13 View analytics: synchronous PostgreSQL
+2026/12/04 14:48:13 gRPC disabled
+2026/12/04 14:48:13 Starting HTTP server on :8080

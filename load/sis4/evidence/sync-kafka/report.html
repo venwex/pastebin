@@ -1,0 +1,12 @@
+﻿<html><head><meta charset="utf-8"><title>SIS4 sync / Kafka</title><style>body{font:16px system-ui;margin:24px}table{border-collapse:collapse;margin-bottom:28px}td,th{padding:8px;border:1px solid #ccc}th{background:#eee}.scroll{overflow:auto}</style></head><body><h1>Sync / Kafka</h1><p>Latency: milliseconds. Same seed, Redis enabled, 900 GET/s + 100 CREATE/s by default. Warmup has analytics OFF in both modes. Broker stays running; worker runs only for Kafka. Results are separate repeats, not pooled percentiles.</p><h2>HTTP</h2><div class="scroll"><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Mode</th><th>Repeat</th><th>Operation</th><th>TargetRPS</th><th>p50_ms</th><th>p95_ms</th><th>p99_ms</th><th>ErrorRate</th><th>SuccessRPS</th><th>Dropped</th><th>WarmupExit</th><th>MeasurementExit</th><th>DeliveryVerified</th></tr>
+<tr><td>sync</td><td>1</td><td>get</td><td>900</td><td>13.963313</td><td>140.72287764999987</td><td>287.54224282000007</td><td>0</td><td>888.3584318884604</td><td>693</td><td>99</td><td>99</td><td>True</td></tr>
+<tr><td>sync</td><td>1</td><td>create</td><td>100</td><td>15.206198</td><td>167.154494</td><td>320.668929</td><td>0</td><td>100.00448243720737</td><td>0</td><td>99</td><td>99</td><td>True</td></tr>
+</table>
+</div><h2>View delivery</h2><p>Accepted = confirmed submissions. Unknown = failed or ambiguous submissions; HTTP can still succeed. Lag = uncommitted Kafka messages. DrainSeconds is an upper bound measured after collecting HTTP results, not an exact completion timestamp. HTTP error rate zero does not prove analytics delivery. Exit 99 means load thresholds failed.</p><div class="scroll"><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Mode</th><th>Repeat</th><th>SuccessfulGET</th><th>Accepted</th><th>Unknown</th><th>StoredAfterHTTP</th><th>StoredFinal</th><th>ViewsFinal</th><th>LagFirst</th><th>LagFinal</th><th>DrainSeconds</th><th>DeliveryVerified</th></tr>
+<tr><td>sync</td><td>1</td><td>53308</td><td>53308</td><td>0</td><td>53308</td><td>53308</td><td>53308</td><td></td><td></td><td>0</td><td>True</td></tr>
+</table>
+</div></body></html>

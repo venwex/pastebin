@@ -1,0 +1,1 @@
+﻿{"time" : "2026-12-04T11:29:30.251351+00:00", "pastes" : 106000, "keys" : 106000, "replication" : [{"application_name":"sis4_replica","state":"streaming","sync_state":"async","replay_lag":"00:00:00.001338","lag_bytes":0}]}

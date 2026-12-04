@@ -1,0 +1,15 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"><style>body{font:16px system-ui;margin:24px}td,th{padding:10px;border:1px solid #ccc}table{border-collapse:collapse}</style>
+</head><body>
+<h1>SIS4 final checks</h1><p>PASS only means the named check succeeded. See measurement-compact.json for HTTP latency, errors and dropped load; hpa-backlog.json for pending events. If error.txt exists, the script stopped early.</p>
+<table>
+<colgroup><col/><col/><col/></colgroup>
+<tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+<tr><td>Original Kafka run delivery</td><td>PASS</td><td>Stored events=53958; views=53958; expected=53958; lag=0</td></tr>
+<tr><td>GET succeeds while Redis is unavailable</td><td>PASS</td><td>Verified</td></tr>
+<tr><td>GET during worker outage; event processed after recovery</td><td>PASS</td><td>Verified</td></tr>
+<tr><td>Duplicate event increments views only once</td><td>PASS</td><td>Verified</td></tr>
+</table>
+</body></html>

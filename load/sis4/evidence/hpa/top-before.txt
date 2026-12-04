@@ -1,0 +1,2 @@
+NAME                   CPU(cores)   MEMORY(bytes)   
+app-5fc6bb7756-28gd4   2m           16Mi            

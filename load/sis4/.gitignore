@@ -1,0 +1,6 @@
+**/build/
+**/go-cache/
+**/go-mod-cache/
+**/go-work/
+**/verify-source/
+**/running.lock

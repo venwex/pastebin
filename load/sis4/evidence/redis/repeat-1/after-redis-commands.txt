@@ -1,0 +1,9 @@
+﻿# Commandstats
+cmdstat_ping:calls=75,usec=274,usec_per_call=3.65,rejected_calls=0,failed_calls=0
+cmdstat_flushdb:calls=1,usec=549,usec_per_call=549.00,rejected_calls=0,failed_calls=0
+cmdstat_info:calls=7,usec=2385,usec_per_call=340.71,rejected_calls=0,failed_calls=0
+cmdstat_dbsize:calls=1,usec=1,usec_per_call=1.00,rejected_calls=0,failed_calls=0
+cmdstat_hello:calls=50,usec=774,usec_per_call=15.48,rejected_calls=0,failed_calls=0
+cmdstat_set:calls=50865,usec=492563,usec_per_call=9.68,rejected_calls=0,failed_calls=0
+cmdstat_get:calls=81002,usec=556116,usec_per_call=6.87,rejected_calls=0,failed_calls=0
+cmdstat_client|setinfo:calls=100,usec=65,usec_per_call=0.65,rejected_calls=0,failed_calls=0

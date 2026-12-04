@@ -1,0 +1,5 @@
+﻿{
+    "Check":  "HPA requested and reached two ready app pods during load",
+    "Result":  "PASS",
+    "Detail":  "maxDesired=2; maxReady=2; k6 exit=0"
+}

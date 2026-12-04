@@ -1,0 +1,30 @@
+﻿[
+  {
+    "operation": "get",
+    "repeat": "2",
+    "mode": "sis4-redis",
+    "phase": "warmup",
+    "requested_rps": 900,
+    "duration": "30s",
+    "latency_ms": {
+      "avg": 1.413720348962965,
+      "med": 0.924565,
+      "p(95)": 2.3594163,
+      "p(99)": 8.084783349999956,
+      "max": 110.603596
+    },
+    "failed": {
+      "fails": 27000,
+      "rate": 0,
+      "passes": 0
+    },
+    "successful": {
+      "count": 27000,
+      "rate": 900.0384464922996
+    },
+    "dropped": {
+      "count": 0,
+      "rate": 0
+    }
+  }
+]

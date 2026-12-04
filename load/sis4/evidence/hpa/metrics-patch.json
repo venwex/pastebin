@@ -1,0 +1,7 @@
+[
+    {
+        "path":  "/spec/template/spec/containers/0/args/-",
+        "op":  "add",
+        "value":  "--kubelet-insecure-tls"
+    }
+]

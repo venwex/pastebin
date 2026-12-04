@@ -1,0 +1,5 @@
+Local validation: Go 1.26.8 windows/amd64
+go test -mod=mod ./internal/analytics: PASS
+go build -mod=mod ./cmd/api ./cmd/views-worker: PASS
+PowerShell AST and Kubernetes JSON parsing: PASS
+Kubernetes deployment and Kafka/PostgreSQL integration smoke check: NOT RUN in this session

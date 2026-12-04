@@ -1,0 +1,17 @@
+{
+    "seconds":  60,
+    "primaryPool":  50,
+    "seedCount":  100000,
+    "repeats":  3,
+    "getRps":  900,
+    "warmupAnalytics":  "off",
+    "namespace":  "pastebin-sis4",
+    "workerPool":  5,
+    "warmupSeconds":  30,
+    "consumerOnlyKafka":  true,
+    "brokerBothModes":  true,
+    "createRps":  100,
+    "context":  "kind-pastebin-sis4",
+    "distribution":  "uniform 80000 active pastes",
+    "startedUtc":  "2026-12-04T14:47:16.0200263Z"
+}

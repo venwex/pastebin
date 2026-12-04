@@ -1,0 +1,369 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "pastebin-sis4"
+      }
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "Role",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "pastebin-sis4"
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods"
+          ],
+          "verbs": [
+            "get",
+            "list",
+            "watch"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "pastebin-sis4"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "prometheus",
+          "namespace": "pastebin-sis4"
+        }
+      ],
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "prometheus"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "prometheus-config",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "prometheus.yml": "global:\n  scrape_interval: 5s\nscrape_configs:\n  - job_name: pastebin\n    kubernetes_sd_configs:\n      - role: pod\n        namespaces:\n          names: [pastebin-sis4]\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        regex: app\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_container_port_name]\n        regex: http\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_phase]\n        regex: Running\n        action: keep\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "grafana-datasource",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "prometheus.yaml": "apiVersion: 1\ndatasources:\n  - name: Prometheus\n    uid: prometheus\n    type: prometheus\n    access: proxy\n    url: http://prometheus:9090\n    isDefault: true\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "prometheus-data",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "2Gi"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "grafana-data",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "2Gi"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "replicas": 1,
+        "strategy": {
+          "type": "Recreate"
+        },
+        "selector": {
+          "matchLabels": {
+            "app": "prometheus"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "prometheus"
+            }
+          },
+          "spec": {
+            "securityContext": {
+              "fsGroup": 65534
+            },
+            "containers": [
+              {
+                "name": "prometheus",
+                "image": "prom/prometheus:v3.5.0",
+                "args": [
+                  "--config.file=/etc/prometheus/prometheus.yml",
+                  "--storage.tsdb.path=/prometheus",
+                  "--storage.tsdb.retention.time=3d",
+                  "--storage.tsdb.retention.size=1GB"
+                ],
+                "ports": [
+                  {
+                    "containerPort": 9090
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "config",
+                    "mountPath": "/etc/prometheus"
+                  },
+                  {
+                    "name": "data",
+                    "mountPath": "/prometheus"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/-/ready",
+                    "port": 9090
+                  },
+                  "periodSeconds": 5
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "config",
+                "configMap": {
+                  "name": "prometheus-config"
+                }
+              },
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "prometheus-data"
+                }
+              }
+            ],
+            "serviceAccountName": "prometheus"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "grafana",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "replicas": 1,
+        "strategy": {
+          "type": "Recreate"
+        },
+        "selector": {
+          "matchLabels": {
+            "app": "grafana"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "grafana"
+            }
+          },
+          "spec": {
+            "securityContext": {
+              "fsGroup": 472
+            },
+            "containers": [
+              {
+                "name": "grafana",
+                "image": "grafana/grafana:12.1.1",
+                "args": [],
+                "ports": [
+                  {
+                    "containerPort": 3000
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "datasource",
+                    "mountPath": "/etc/grafana/provisioning/datasources"
+                  },
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/grafana"
+                  },
+                  {
+                    "name": "dashboards",
+                    "mountPath": "/var/lib/grafana/dashboards",
+                    "readOnly": true
+                  },
+                  {
+                    "name": "provider",
+                    "mountPath": "/etc/grafana/provisioning/dashboards",
+                    "readOnly": true
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/api/health",
+                    "port": 3000
+                  },
+                  "periodSeconds": 5
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "datasource",
+                "configMap": {
+                  "name": "grafana-datasource"
+                }
+              },
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "grafana-data"
+                }
+              },
+              {
+                "name": "dashboards",
+                "configMap": {
+                  "name": "grafana-dashboards"
+                }
+              },
+              {
+                "name": "provider",
+                "configMap": {
+                  "name": "grafana-provider"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "selector": {
+          "app": "prometheus"
+        },
+        "ports": [
+          {
+            "port": 9090,
+            "targetPort": 9090
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "grafana",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "selector": {
+          "app": "grafana"
+        },
+        "ports": [
+          {
+            "port": 3000,
+            "targetPort": 3000
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "grafana-dashboards",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "sis4.json": "{\"uid\":\"sis4-baseline\",\"title\":\"SIS4 — REST baseline\",\"schemaVersion\":39,\"version\":1,\"refresh\":\"5s\",\"time\":{\"from\":\"now-15m\",\"to\":\"now\"},\"panels\":[{\"id\":1,\"title\":\"REST: запросов/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":0,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (operation) (rate(pastebin_requests_total{protocol=\\\"rest\\\"}[1m]))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":2,\"title\":\"REST: p95 обработки\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":0,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.95, sum by (le, operation) (rate(pastebin_request_duration_seconds_bucket{protocol=\\\"rest\\\"}[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":3,\"title\":\"REST: p99 обработки\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":8,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.99, sum by (le, operation) (rate(pastebin_request_duration_seconds_bucket{protocol=\\\"rest\\\"}[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":4,\"title\":\"CREATE: p99 этапов\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":8,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"s\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"histogram_quantile(0.99, sum by (le, stage) (rate(pastebin_create_stage_duration_seconds_bucket[1m])))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":5,\"title\":\"Ошибки REST 5xx/с\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":0,\"y\":16,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"reqps\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"sum by (operation) (rate(pastebin_requests_total{protocol=\\\"rest\\\",status=~\\\"5..\\\"}[1m]))\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]},{\"id\":6,\"title\":\"Приложение доступно для сбора метрик\",\"type\":\"timeseries\",\"datasource\":{\"type\":\"prometheus\",\"uid\":\"prometheus\"},\"gridPos\":{\"x\":12,\"y\":16,\"w\":12,\"h\":8},\"fieldConfig\":{\"defaults\":{\"unit\":\"short\"},\"overrides\":[]},\"targets\":[{\"refId\":\"A\",\"expr\":\"up{job=\\\"pastebin\\\"}\",\"legendFormat\":\"{{operation}}{{stage}}{{pod}}\"}]}]}"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "grafana-provider",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "provider.yaml": "apiVersion: 1\nproviders:\n  - name: sis4\n    type: file\n    options:\n      path: /var/lib/grafana/dashboards\n"
+      }
+    }
+  ]
+}

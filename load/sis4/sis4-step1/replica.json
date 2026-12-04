@@ -1,0 +1,181 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "replica-start",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "start.sh": "set -euo pipefail\nmkdir -p \"$PGDATA\"\nchown postgres:postgres \"$PGDATA\"\nchmod 700 \"$PGDATA\"\nif [ ! -s \"$PGDATA/PG_VERSION\" ]; then\n  if [ -n \"$(ls -A \"$PGDATA\")\" ]; then echo 'Partial replica data: inspect PVC; refusing to erase'; exit 1; fi\n  gosu postgres pg_basebackup -d 'host=postgres user=replicator application_name=sis4_replica' -D \"$PGDATA\" -Fp -Xs -P -R -S sis4_replica\nfi\n[ -f \"$PGDATA/standby.signal\" ] || { echo 'Missing standby.signal'; exit 1; }\nexec gosu postgres postgres -c hba_file=/config/pg_hba.conf\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "postgres-replica",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "selector": {
+          "app": "postgres-replica"
+        },
+        "ports": [
+          {
+            "port": 5432,
+            "targetPort": 5432
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "postgres-replica",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "serviceName": "postgres-replica",
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "postgres-replica"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "postgres-replica"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "postgres-replica",
+                "image": "postgres:17",
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "database"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "PGDATA",
+                    "value": "/var/lib/postgresql/data/pgdata"
+                  },
+                  {
+                    "name": "PGPASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "database",
+                        "key": "POSTGRES_PASSWORD"
+                      }
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 5432
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/postgresql/data"
+                  },
+                  {
+                    "name": "pg-config",
+                    "mountPath": "/config",
+                    "readOnly": true
+                  },
+                  {
+                    "name": "replication",
+                    "mountPath": "/replication",
+                    "readOnly": true
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "pg_isready",
+                      "-U",
+                      "pastebin",
+                      "-d",
+                      "pastebin"
+                    ]
+                  },
+                  "periodSeconds": 5
+                },
+                "startupProbe": {
+                  "exec": {
+                    "command": [
+                      "pg_isready",
+                      "-U",
+                      "pastebin",
+                      "-d",
+                      "pastebin"
+                    ]
+                  },
+                  "periodSeconds": 5,
+                  "failureThreshold": 60
+                },
+                "command": [
+                  "bash",
+                  "/replication/start.sh"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "pg-config",
+                "configMap": {
+                  "name": "pg-config"
+                }
+              },
+              {
+                "name": "replication",
+                "configMap": {
+                  "name": "replica-start"
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "data"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "5Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

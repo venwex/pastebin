@@ -1,0 +1,3 @@
+﻿"Mode","Repeat","Operation","TargetRPS","p50_ms","p95_ms","p99_ms","ErrorRate","SuccessRPS","Dropped","WarmupExit","MeasurementExit","DeliveryVerified"
+"sync","1","get","900","13.963313","140.72287764999987","287.54224282000007","0","888.3584318884604","693","99","99","True"
+"sync","1","create","100","15.206198","167.154494","320.668929","0","100.00448243720737","0","99","99","True"

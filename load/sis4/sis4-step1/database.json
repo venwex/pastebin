@@ -1,0 +1,187 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "pg-config",
+        "namespace": "pastebin-sis4"
+      },
+      "data": {
+        "pg_hba.conf": "local all all trust\nhost all all all scram-sha-256\nhost replication replicator all scram-sha-256\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "database",
+        "namespace": "pastebin-sis4"
+      },
+      "type": "Opaque",
+      "stringData": {
+        "POSTGRES_DB": "pastebin",
+        "POSTGRES_USER": "pastebin",
+        "POSTGRES_PASSWORD": "pastebin_sis4_local",
+        "DATABASE_URL": "postgres://pastebin:pastebin_sis4_local@postgres:5432/pastebin?sslmode=disable",
+        "READ_DATABASE_URL": "postgres://pastebin:pastebin_sis4_local@postgres-replica:5432/pastebin?sslmode=disable"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "postgres",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "selector": {
+          "app": "postgres"
+        },
+        "ports": [
+          {
+            "port": 5432,
+            "targetPort": 5432
+          }
+        ],
+        "clusterIP": "None"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "postgres",
+        "namespace": "pastebin-sis4"
+      },
+      "spec": {
+        "serviceName": "postgres",
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "postgres"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "postgres"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "postgres",
+                "image": "postgres:17",
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "database"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "PGDATA",
+                    "value": "/var/lib/postgresql/data/pgdata"
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 5432
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/postgresql/data"
+                  },
+                  {
+                    "name": "pg-config",
+                    "mountPath": "/config",
+                    "readOnly": true
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "pg_isready",
+                      "-U",
+                      "pastebin",
+                      "-d",
+                      "pastebin"
+                    ]
+                  },
+                  "periodSeconds": 5
+                },
+                "startupProbe": {
+                  "exec": {
+                    "command": [
+                      "pg_isready",
+                      "-U",
+                      "pastebin",
+                      "-d",
+                      "pastebin"
+                    ]
+                  },
+                  "periodSeconds": 5,
+                  "failureThreshold": 60
+                },
+                "args": [
+                  "-c",
+                  "wal_level=replica",
+                  "-c",
+                  "max_wal_senders=10",
+                  "-c",
+                  "max_replication_slots=10",
+                  "-c",
+                  "wal_keep_size=256MB",
+                  "-c",
+                  "max_slot_wal_keep_size=1GB",
+                  "-c",
+                  "hba_file=/config/pg_hba.conf"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "pg-config",
+                "configMap": {
+                  "name": "pg-config"
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "data"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "5Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

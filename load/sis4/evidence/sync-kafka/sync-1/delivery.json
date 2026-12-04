@@ -1,0 +1,14 @@
+{
+    "Mode":  "sync",
+    "Repeat":  1,
+    "SuccessfulGET":  53308,
+    "Accepted":  53308,
+    "Unknown":  0,
+    "StoredAfterHTTP":  53308,
+    "StoredFinal":  53308,
+    "ViewsFinal":  53308,
+    "LagFirst":  null,
+    "LagFinal":  null,
+    "DrainSeconds":  0,
+    "DeliveryVerified":  true
+}

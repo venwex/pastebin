@@ -1,0 +1,14 @@
+NAME                                      READY   STATUS        RESTARTS      AGE     IP            NODE                          NOMINATED NODE   READINESS GATES
+app-75f9df56b-tm6bl                       1/1     Running       0             2m11s   10.244.0.17   pastebin-sis4-control-plane   <none>           <none>
+app-75f9df56b-x9k72                       1/1     Running       0             98s     10.244.0.19   pastebin-sis4-control-plane   <none>           <none>
+create-view-topics-pzrs9                  0/1     Completed     0             5h9m    <none>        pastebin-sis4-control-plane   <none>           <none>
+grafana-677fd898d8-vkn55                  1/1     Running       2 (11m ago)   5h9m    10.244.0.8    pastebin-sis4-control-plane   <none>           <none>
+k6-final-20261204-222054-r1-measurement   1/1     Terminating   0             2m7s    10.244.0.18   pastebin-sis4-control-plane   <none>           <none>
+kafka-0                                   1/1     Running       2 (11m ago)   5h10m   10.244.0.9    pastebin-sis4-control-plane   <none>           <none>
+migrate-baseline-rvh59                    0/1     Completed     0             11h     <none>        pastebin-sis4-control-plane   <none>           <none>
+migrate-views-8zq69                       0/1     Completed     0             5h9m    <none>        pastebin-sis4-control-plane   <none>           <none>
+postgres-0                                1/1     Running       3 (11m ago)   11h     10.244.0.7    pastebin-sis4-control-plane   <none>           <none>
+postgres-replica-0                        1/1     Running       3 (11m ago)   11h     10.244.0.6    pastebin-sis4-control-plane   <none>           <none>
+prometheus-66c965bc57-zz9bj               1/1     Running       2 (11m ago)   5h9m    10.244.0.12   pastebin-sis4-control-plane   <none>           <none>
+redis-64985d7b67-jrgb5                    1/1     Running       0             5m40s   10.244.0.13   pastebin-sis4-control-plane   <none>           <none>
+views-worker-84dd6b65bc-xdj8f             1/1     Running       0             5m36s   10.244.0.14   pastebin-sis4-control-plane   <none>           <none>
