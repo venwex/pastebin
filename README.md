@@ -1,120 +1,160 @@
-# Pastebin — SIS #4: масштабирование и устойчивость
+# High-Load Pastebin
 
-Go-сервис для создания и чтения публичных паст. SIS #4: Kubernetes, Redis, Kafka, проверки отказов и HPA. В этих экспериментах используется REST; gRPC отключён. PostgreSQL primary, read replica и HASH-партиции таблицы ключей сохранены из SIS #3.
+A Go backend for creating and retrieving public text snippets, built as a systems-engineering project to explore scalability, reliability, and performance trade-offs through reproducible local experiments.
 
-- [Отчёт с графиками и таблицами](load/sis4/report.html) — скачать/открыть локально в браузере.
-- [Исходные доказательства](load/sis4/evidence) · [Все HTTP-измерения](load/sis4/results.json).
-- [Предыдущие SIS #2 и #3, включая прежнюю архитектуру](README-SIS2-SIS3.md).
+**Stack:** Go, PostgreSQL, Redis, Kafka, Docker, Kubernetes (kind), Prometheus, Grafana, k6.
 
-## Архитектура SIS4
+## Performance at a glance
+
+The final local Kubernetes experiment (SIS #4, December 2026) sustained **1,000 scheduled HTTP requests/s for 120 seconds** with Redis and Kafka enabled, and the API scaled from one to two ready pods.
+
+| Metric | GET | CREATE |
+| --- | ---: | ---: |
+| Successful requests | 108,001 | 12,001 |
+| Successful requests/s | 899.97 | 100.00 |
+| p95 latency | 7.74 ms | 67.06 ms |
+| p99 latency | 13.61 ms | 148.43 ms |
+| Failed HTTP checks | 0 | 0 |
+| Dropped iterations | 0 | 0 |
+
+**Evidence:** [k6 measurement](load/sis4/evidence/hpa/measurement-compact.json) · [HPA events](load/sis4/evidence/hpa/hpa-describe.txt) · [All HTTP results](load/sis4/results.json) · [Final report](load/sis4/report.html) (download and open locally).
+
+These are local benchmark results, not a production SLA or a capacity guarantee. HTTP throughput and asynchronous event-processing throughput are separate metrics.
+
+## Architecture
+
+The following diagram describes the SIS #4 experiment. The benchmark uses REST; gRPC is disabled in this configuration.
 
 ```mermaid
 flowchart LR
-    C[k6 / клиент] --> K[Service app]
-    K --> A[REST app: 1–2 pod, HPA по CPU]
-    A --> R[(Redis: кеш паст)]
-    A -->|CREATE и идемпотентность| P[(PostgreSQL primary)]
-    A -->|GET при cache miss| D[(Read replica)]
-    P -->|Асинхронная физическая репликация WAL| D
-    A -->|Просмотр: подтверждённая отправка| Q[Kafka: 3 партиции]
-    Q --> W[Один consumer]
-    W -->|Событие + счётчик атомарно| P
-    M[Prometheus] -->|GET /metrics| A
-    M -->|GET /metrics| W
-    G[Grafana] -->|PromQL| M
-    MS[Metrics Server] --> H[HPA]
-    H -->|Меняет число pod| A
+    C["HTTP client / k6"] --> S["Kubernetes Service"]
+    S --> A["Go REST API (1–2 pods)"]
+    A -->|Cache lookup| R[("Redis")]
+    A -->|Create + idempotency| P[("PostgreSQL primary")]
+    A -->|GET on cache miss| D[("Read replica")]
+    A -->|Not found on replica| P
+    P -->|Async WAL replication| D
+    A -->|View event; waits for broker ACK| Q["Kafka (3 partitions)"]
+    Q --> W["Sequential views worker"]
+    W -->|Atomic deduplication + increment| P
+    W -->|Invalid events| L["Dead-letter topic"]
+    M["Prometheus"] -->|Scrape metrics| A
+    M -->|Scrape metrics| W
+    G["Grafana"] --> M
+    MS["Metrics Server"] --> H["CPU-based HPA"]
+    H -->|Scale deployment| A
 ```
 
-Создание пасты и ключ идемпотентности записываются в primary одной транзакцией. GET сначала читает Redis, затем read replica; при отсутствии записи на реплике проверяется primary. Срок жизни кеша ограничен сроком жизни пасты. Ошибка Redis не запрещает чтение БД.
+## Engineering decisions
 
-Каждый успешный GET создаёт событие просмотра с новым `event_id`. В режиме `sync` статистика сразу пишется в primary. В режиме `kafka` HTTP ожидает подтверждения брокера, а PostgreSQL обновляет consumer. Это счётчик запросов, не уникальных посетителей.
+| Area | Implementation and trade-off |
+| --- | --- |
+| Transactional idempotency | The paste, request hash, idempotency key and saved response are handled in a primary database transaction. Reusing a key with a different request hash returns a conflict. |
+| Read scaling | Asynchronous PostgreSQL physical replication and separate connection pools. A replica miss falls back to the primary; this is not automatic failover or a general strong-consistency guarantee. |
+| Partitioning | HASH partitioning of the idempotency-key table; the paste table itself is not described as partitioned. |
+| Caching | Redis cache-aside; cache TTL is bounded by paste expiration. Database reads remain available when Redis fails. |
+| Event processing | Each successful GET creates a unique view event. In sync mode the primary is updated directly; in Kafka mode the API waits for a broker acknowledgement and a separate worker updates the database. |
+| Deduplication | A single SQL statement inserts the processed event ID and increments the counter atomically. Kafka offsets are committed afterward; replay does not increment the same event twice. |
+| Fault handling | The worker retries database errors with jitter, routes malformed events to a dead-letter topic, and does not advance to a later offset after a failed commit. |
+| Observability | Prometheus metrics for API and worker; Grafana queries Prometheus. CPU-based HPA uses Metrics Server, independently of Grafana. |
 
-Consumer выполняет атомарную запись `processed_view_events` и увеличение `paste_view_counts`, затем подтверждает offset Kafka. Повторный `event_id` не увеличивает счётчик. После ошибки БД consumer повторяет обработку с задержкой и jitter; некорректные события отправляются в DLQ. Producer ограничен таймаутом и числом попыток. Ошибка отправки статистики не скрывает пасту: аналитика best effort, поэтому HTTP 200 не гарантирует доставку события. Transactional outbox не реализован.
+Relevant implementation: [repository](internal/repository/repository.go), [migrations](internal/migrations), [analytics store](load/sis4/sis4-kafka/overlay/internal/analytics/analytics.go), [Kafka worker logic](load/sis4/sis4-kafka/overlay/internal/analytics/kafka.go).
 
-## Что проверено
+## Experiments and findings
 
-| Требование | Реализация и доказательство |
-|---|---|
-| Kubernetes | kind, Deployment/Service, StatefulSet/PVC для БД и Kafka, readiness/liveness |
-| Кеш | Redis cache-aside; три прогона с кешем и три без кеша |
-| Асинхронная обработка | Kafka + отдельный consumer статистики просмотров |
-| Устойчивость | GET без Redis; GET при остановленном consumer; доставка после запуска; защита от повторного события |
-| HPA | CPU target 60%, min=1/max=2; зафиксирован переход к двум готовым app pod |
-| Нагрузка | k6: 900 GET/с + 100 CREATE/с, исходные JSON и результаты ниже |
-| Bottleneck analysis | HTTP обслуживает поток, последовательный consumer накапливает очередь |
+### Redis: controlled comparison
 
-[Четыре успешные проверки](load/sis4/evidence/resilience/checks.json) · [Подтверждение HPA](load/sis4/evidence/hpa/hpa-describe.txt). Перезапуск локального кластера не является доказательством высокой доступности: брокер Kafka один, replication factor=1, автоматический failover PostgreSQL не реализован.
+Three 60-second runs per variant, using identical initial data (100,000 pastes, 80,000 active), reset data/cache, and a 30-second warm-up. Analytics was disabled. Measurement phases had no HTTP errors or dropped iterations; the third baseline warm-up had seven dropped iterations.
 
-## Результаты и выводы
+Redis achieved a 48.06–48.25% hit rate but did not consistently improve GET latency. Individual results are retained in the [report](load/sis4/report.html); p99 values from separate runs were not averaged.
 
-**Baseline → Redis:** по три повтора по 60 секунд, одинаковые исходные 100 000 паст, из них 80 000 активны; перед каждым прогоном сброс данных и Redis. Прогрев 30 секунд. Аналитика выключена. Все измерительные фазы без ошибок и dropped; в третьем прогреве baseline было 7 dropped. Redis дал 48,06–48,25% попаданий, но устойчивого ускорения GET не показал. Все повторы отдельно — в HTML; средний p99 из разных прогонов не вычислялся.
+### Synchronous analytics vs Kafka
 
-**Sync → Kafka:** один HTTP-прогон каждого режима, 60 секунд, Redis включён, одинаковые начальные данные. Запланированные три пары не завершены.
+One completed 60-second HTTP measurement per mode, with Redis enabled and matching initial data. The planned three pairs were not completed.
 
-| Метрика | Sync | Kafka |
-|---|---:|---:|
-| GET p95, мс | 140,72 | 13,47 |
-| GET p99, мс | 287,54 | 77,44 |
-| CREATE p99, мс | 320,67 | 63,18 |
-| GET dropped | 693 | 43 |
-| HTTP-проверки с ошибкой | 0 | 0 |
+| Metric | Sync | Kafka |
+| --- | ---: | ---: |
+| GET p95 | 140.72 ms | 13.47 ms |
+| GET p99 | 287.54 ms | 77.44 ms |
+| CREATE p99 | 320.67 ms | 63.18 ms |
+| Dropped GET iterations | 693 | 43 |
+| Failed HTTP checks | 0 | 0 |
 
-Kafka уменьшила задержки в этом прогоне, но оба теста нарушили порог отсутствия dropped. Во время обработки очереди зафиксировано около 173 событий/с на одном интервале, при входящем потоке около 900 событий/с. Consumer читает, записывает и подтверждает сообщения последовательно. Отдельно стоимость БД и подтверждения offset не измерялась.
+Kafka reduced latency in this comparison, but both runs missed the zero-dropped-iterations threshold. The single sequential worker processed approximately 173 events/s during one observed interval versus about 900 incoming events/s. Database-write and offset-commit costs were not isolated.
 
-После восстановления кластера подтверждена доставка **всех 53 958 событий**, число просмотров совпало, lag=0. Непрерывное время обработки очереди не определено из-за перезапуска. Это подтверждение относится к конкретному прогону, не к гарантии отсутствия потерь вообще.
+After cluster recovery, the experiment verified delivery of all 53,958 events and zero lag. The restart prevented a continuous measurement of queue-drain time.
 
-**HPA:** 120 секунд, Redis и Kafka включены. Выполнены 108 001 GET и 12 001 CREATE, ошибок и dropped нет.
+### Kubernetes autoscaling and queue recovery
 
-| Операция | Успешных/с | p95, мс | p99, мс |
-|---|---:|---:|---:|
-| GET | 899,97 | 7,74 | 13,61 |
-| CREATE | 100,00 | 67,06 | 148,43 |
+The final 120-second HPA run is summarized at the top of this README. CPU target: 60%; replica range: 1–2. The primary connection pool was limited to 30 per API pod (plus five for the worker), and the read pool to 20 per API pod. The earlier primary pool limit was 50, so the comparison does not isolate the effect of HPA.
 
-HPA увеличил приложение с одного до двух готовых pod. Primary pool — 30 соединений на pod: до 60 для приложения плюс 5 для consumer; read pool — 20 на pod к реплике. До HPA primary pool был 50. Это лимиты переиспользуемых соединений, не число запросов в секунду.
+Immediately after the load test, 84,396 events remained queued. The [final delivery check](load/sis4/evidence/delivery-20261204-224931-588/result.json) recorded:
 
-Сразу после HPA-нагрузки очередь содержала **84 396 событий**. Финальная проверка 4 декабря 2026 в 22:49 (UTC+5) подтвердила **lag=0**, **161 962 обработанных события** и **161 962 просмотра**. Итог точно совпал с суммой: 53 958 событий Kafka-теста + 3 просмотра функциональных проверок + 108 001 просмотр HPA-теста. Накопленная очередь обработана; ограниченная скорость consumer проявилась задержкой статистики, а не недостачей в итоговом счётчике этого эксперимента. [Финальное доказательство](load/sis4/evidence/delivery-20261204-224931-588/result.json). Данные не сбрасывались, длительность и пул отличались: результат не доказывает величину ускорения именно от HPA. Уменьшение числа pod после нагрузки отдельно не проверено.
+- Kafka lag: 0
+- Processed events: 161,962
+- Recorded views: 161,962
 
-**Итог:** Redis сокращает обращения к БД, Kafka отделяет ответ HTTP от записи статистики, HPA масштабирует API. Ограничением остаётся один последовательный consumer. Возможные следующие эксперименты — несколько consumer в одной группе (до числа партиций) и пакетная обработка. Они не выполнены и их ускорение не заявляется.
+The total includes the earlier Kafka run, three functional-check views and the HPA run. This confirms the observed final count for the experiment, not a universal no-loss guarantee.
 
-## Где находится код SIS4
+[Resilience checks](load/sis4/evidence/resilience/checks.json) cover Redis unavailability, worker shutdown/recovery and repeated event handling.
 
-SIS4 поставляется как воспроизводимый набор сборки в `load/sis4`. Скрипты копируют основное приложение во временный build-каталог и накладывают изменения; корневой Go-код SIS2/3 при этом не переписывается.
+## Reproduce the local experiments
 
-- `sis4-step1/patch/app.go` — REST-only переключатель и health endpoints.
-- `sis4-kafka/overlay/internal/analytics` — producer, consumer, дедупликация, метрики и тесты.
-- `sis4-kafka/overlay/cmd/views-worker` — отдельный процесс consumer.
-- `sis4-kafka/overlay/internal/migrations` — две таблицы аналитики.
-- `sis4-step1/*.json`, `sis4-kafka/*.json` — Kubernetes-манифесты.
-- `hpa.json` — проверенная конфигурация HPA; `sis4-final/Run.ps1` устанавливает Metrics Server и проверяет масштабирование.
+Prerequisites: Docker Desktop, kind, kubectl and PowerShell, with enough Docker resources for the local cluster.
 
-## Запуск и демонстрация
+SIS #4 builds a temporary copy of the base application and applies overlays; it does not replace the root SIS #2/3 implementation. The build verifies the original application source hash.
 
-Нужны Docker Desktop, kind, kubectl, PowerShell; Docker должен иметь достаточно памяти для локального кластера. Все команды ниже — из корня репозитория.
+From the repository root, on a fresh test cluster:
 
-На уже работающем стенде не нужно повторять нагрузку:
+```powershell
+$repo = (Get-Location).Path
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-step1/Start.ps1 -Repository $repo
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-baseline/Run.ps1 -ResetTestData
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-redis/Start.ps1 -ResetTestData
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-kafka/Start.ps1 -Repository $repo
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-kafka-load/Run.ps1 -ResetTestData
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/sis4-final/Run.ps1
+```
+
+**Warning:** `-ResetTestData` deletes benchmark data. Use an isolated disposable test environment. The scripts retain measurements even when thresholds fail. The final script stops before a new run if an earlier queue has not drained. Historical expected counts apply only to the original experiment topic.
+
+For an already running SIS #4 cluster, inspect the deployment and results without repeating the benchmark:
 
 ```powershell
 kubectl --context kind-pastebin-sis4 -n pastebin-sis4 get pods
 kubectl --context kind-pastebin-sis4 -n pastebin-sis4 get hpa
-Start-Process .\load\sis4\report.html
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\Check-Delivery.ps1
+Start-Process ./load/sis4/report.html
+powershell -NoProfile -ExecutionPolicy Bypass -File ./load/sis4/Check-Delivery.ps1
 ```
 
-Grafana: в отдельном терминале `kubectl --context kind-pastebin-sis4 -n pastebin-sis4 port-forward svc/grafana 13000:3000`, открыть http://localhost:13000. Prometheus: аналогично `port-forward svc/prometheus 19091:9090`, открыть http://localhost:19091. REST: http://localhost:18080. Prometheus собирает `/metrics`; Grafana запрашивает Prometheus. HPA получает CPU через Metrics Server, а не из этих графиков Grafana.
+| Interface | Local address |
+| --- | --- |
+| REST API | http://localhost:18080 |
+| Grafana | http://localhost:13000 |
+| Prometheus | http://localhost:19091 |
 
-Для воспроизведения с нового кластера:
+Run the following port-forward commands in separate terminals when needed:
 
-```powershell
-$repo = (Get-Location).Path
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-step1\Start.ps1 -Repository $repo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-baseline\Run.ps1 -ResetTestData
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-redis\Start.ps1 -ResetTestData
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-kafka\Start.ps1 -Repository $repo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-kafka-load\Run.ps1 -ResetTestData
-powershell -NoProfile -ExecutionPolicy Bypass -File .\load\sis4\sis4-final\Run.ps1
+```sh
+kubectl --context kind-pastebin-sis4 -n pastebin-sis4 port-forward svc/grafana 13000:3000
+kubectl --context kind-pastebin-sis4 -n pastebin-sis4 port-forward svc/prometheus 19091:9090
 ```
 
-`-ResetTestData` действительно удаляет тестовые записи SIS4. Это длительное воспроизведение, а не быстрая демонстрация. Скрипты сохраняют результаты даже при превышении порогов. При старой незавершённой очереди заключительный скрипт останавливается до новой нагрузки. Историческое ожидаемое число 53 958 применимо только к сохранённому topic исходного эксперимента.
+## Repository guide
 
-Скрипты сборки проверяют хеш исходного `internal/app/app.go`; после изменения этого файла нужно актуализировать overlay, а не отключать проверку. Локальные пароли в манифестах предназначены только для учебного кластера.
+| Path | Purpose |
+| --- | --- |
+| `cmd/`, `internal/`, `proto/` | Base Go application, persistence, REST/gRPC interfaces |
+| `load/sis4/sis4-step1/` | REST-only patch, cluster and database manifests |
+| `load/sis4/sis4-kafka/overlay/` | Analytics producer, worker, migrations and tests |
+| `load/sis4/sis4-final/`, `load/sis4/hpa.json` | HPA experiment and configuration |
+| `load/sis4/evidence/` | Raw benchmark and resilience evidence |
+| [Earlier experiments (SIS #2/3)](README-SIS2-SIS3.md) | Previous architecture and performance work |
+
+## Limitations and next steps
+
+- View analytics is best-effort: HTTP 200 does not guarantee that a view event was accepted by Kafka. A transactional outbox is not implemented.
+- Kafka has one broker and replication factor 1; PostgreSQL has no automatic failover. The local setup is not a highly available production cluster.
+- One sequential worker remains the bottleneck. Multiple consumers (up to the partition count) and batch processing are possible next experiments, not implemented improvements.
+- HPA scale-down was not separately verified. The reported benchmark is a single final local run, not an isolated proof of HPA speedup.
+- Local manifest credentials are for disposable development environments only. Never reuse them in a real deployment.
